@@ -51,3 +51,8 @@ add_test(
     NAME wordmark-scene
     COMMAND blaine-wordmark-tests
 )
+
+add_test(
+    NAME wordmark-export-inventory
+    COMMAND bash ${PROJECT_SOURCE_DIR}/tools/wordmark-export/export-wordmark-history.sh --check
+)

@@ -1,0 +1,233 @@
+{
+  "schema": "blAIne-wordmark-history-export-manifest-v1",
+  "collection": "all distinct runnable governed wordmark revisions through edge quality",
+  "deterministic": true,
+  "preferred_export": "05-edge-cleaned-preferred-wordmark.mp4",
+  "excluded_revisions": [
+    {
+      "commit": "6c6398ae69b0675cd322efda79a5f05619f29553",
+      "reason": "governed continuity baseline predates the wordmark demo"
+    }
+  ],
+  "contact_sheet": {
+    "path": "evidence/contact-sheet.png",
+    "sha256": "5928716593565b38d1e289ed0f28869908ae40515d12029df91cc4bd8f575251"
+  },
+  "exports": [
+    {
+      "filename": "01-provisional-mask-proof.mp4",
+      "label": "Provisional plaintext-mask proof",
+      "source_commit": "1c218588b17bdf41307b69f821f8a079d029e27f",
+      "source_asset": {
+        "path": "apps/wordmark-demo/assets/blaine-wordmark.mask",
+        "sha256": "1b52d35d5d205507e0213cb65585b60e70089c614bd3ff5048f8868eca7363b2"
+      },
+      "render": {
+        "mode": "historical-default",
+        "background": "fixed-050911",
+        "internal_resolution": "960x540",
+        "output_resolution": "1920x1080",
+        "fps": 60,
+        "frame_count": 360,
+        "duration_seconds": 6,
+        "clock": "offline fixed-step frame_index/60",
+        "particle_count": 774
+      },
+      "encoding": {
+        "container": "mp4",
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "preset": "slow",
+        "crf": 10,
+        "threads": 1,
+        "audio": false
+      },
+      "validation": {
+        "raw_repeat_sha256": "893c34f7a5488b76f8a745cc6c405649adfcd4f58e4e97c8594c02ac0e7fb6ae",
+        "byte_identical_repeat_encode": true,
+        "ffprobe": "PASS",
+        "full_decode": "PASS"
+      },
+      "artifact": {
+        "sha256": "b8123fb8751a3c9b4a665556802b6ce272a747b88f718f2ecc3ca309a64ba6e3",
+        "bytes": 2798181
+      },
+      "representative_frame": {
+        "path": "evidence/01-provisional-mask-proof-frame-0300.png",
+        "sha256": "667b8c9a280331783e1e038daad46ee2d21e09c08d4e708fe40b3ece5c57f8bd"
+      }
+    },
+    {
+      "filename": "02-hd-image-derived-wordmark.mp4",
+      "label": "HD image-derived wordmark",
+      "source_commit": "550b2e85f22eec935eafcd88411beff0c0cc616a",
+      "source_asset": {
+        "path": "apps/wordmark-demo/assets/blaine-wordmark-source.png",
+        "sha256": "f3bf3f482783e691ebda84f5311fa6636f810fd4a64b3831439f08fab3320330"
+      },
+      "render": {
+        "mode": "literal",
+        "background": "fixed-101419",
+        "internal_resolution": "1920x1080",
+        "output_resolution": "1920x1080",
+        "fps": 60,
+        "frame_count": 360,
+        "duration_seconds": 6,
+        "clock": "offline fixed-step frame_index/60",
+        "particle_count": 12369
+      },
+      "encoding": {
+        "container": "mp4",
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "preset": "slow",
+        "crf": 10,
+        "threads": 1,
+        "audio": false
+      },
+      "validation": {
+        "raw_repeat_sha256": "c37d9a4503a519db3d9ab447de09a07510cef49d2fd31bc86707299c60dbd8ef",
+        "byte_identical_repeat_encode": true,
+        "ffprobe": "PASS",
+        "full_decode": "PASS"
+      },
+      "artifact": {
+        "sha256": "89f8f848d9e86fbcd88f39d672b1474611efe122ed5f842e2be6aee4b120b691",
+        "bytes": 28392922
+      },
+      "representative_frame": {
+        "path": "evidence/02-hd-image-derived-wordmark-frame-0300.png",
+        "sha256": "c7a687cc73563b773dc9f535de3e1bbe479d86c58fc0105076a99d4fec143460"
+      }
+    },
+    {
+      "filename": "03-hd-home-platform-generated-artwork.mp4",
+      "label": "HD blAIne / Home Platform generated artwork",
+      "source_commit": "76071acbc96323079292111c12a26e88f2681938",
+      "source_asset": {
+        "path": "apps/wordmark-demo/assets/blaine-wordmark-source.png",
+        "sha256": "36f72f7ff66d717987452083970deede81d1441411ebb09dee898e6f24266f66"
+      },
+      "render": {
+        "mode": "literal",
+        "background": "source",
+        "internal_resolution": "1920x1080",
+        "output_resolution": "1920x1080",
+        "fps": 60,
+        "frame_count": 360,
+        "duration_seconds": 6,
+        "clock": "offline fixed-step frame_index/60",
+        "particle_count": 120397
+      },
+      "encoding": {
+        "container": "mp4",
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "preset": "slow",
+        "crf": 10,
+        "threads": 1,
+        "audio": false
+      },
+      "validation": {
+        "raw_repeat_sha256": "6ab56c2a90ede132b5e18b13c2bfe0a2c8961385cf6afd98a33a4b922b51d403",
+        "byte_identical_repeat_encode": true,
+        "ffprobe": "PASS",
+        "full_decode": "PASS"
+      },
+      "artifact": {
+        "sha256": "174c7cec87e11b5d8b2f559dcdfebe41193aafdb320ef1bf65ce023d3158033b",
+        "bytes": 83327206
+      },
+      "representative_frame": {
+        "path": "evidence/03-hd-home-platform-generated-artwork-frame-0300.png",
+        "sha256": "01cf89083dafdbf4dd7d7a6cbbfddd113fb4ea2e8f88c38700c11172a4183c32"
+      }
+    },
+    {
+      "filename": "04-website-brand-wordmark.mp4",
+      "label": "Website-derived brand wordmark",
+      "source_commit": "ca1c078f9bc77b91c2597ab261485256048cb377",
+      "source_asset": {
+        "path": "apps/wordmark-demo/assets/blaine-wordmark-source.png",
+        "sha256": "d7938109c90f7c8f5fb74b9b5f6637068f03c39e3889b1ad76c3293211f49048"
+      },
+      "render": {
+        "mode": "adaptive",
+        "background": "source",
+        "internal_resolution": "1920x1080",
+        "output_resolution": "1920x1080",
+        "fps": 60,
+        "frame_count": 360,
+        "duration_seconds": 6,
+        "clock": "offline fixed-step frame_index/60",
+        "particle_count": 247142
+      },
+      "encoding": {
+        "container": "mp4",
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "preset": "slow",
+        "crf": 10,
+        "threads": 1,
+        "audio": false
+      },
+      "validation": {
+        "raw_repeat_sha256": "ccf8e94084d37619dc0182341356de5d165063e606aa7024e155508fc2ea2c3b",
+        "byte_identical_repeat_encode": true,
+        "ffprobe": "PASS",
+        "full_decode": "PASS"
+      },
+      "artifact": {
+        "sha256": "bc5344efda4f99728afd443b73d37db2f0f8487dbca22ead60d8ade2a951dc2f",
+        "bytes": 95447264
+      },
+      "representative_frame": {
+        "path": "evidence/04-website-brand-wordmark-frame-0300.png",
+        "sha256": "45850661af1d3ee724b5a4300e7a6876807e9481236461878dac414522a45f9b"
+      }
+    },
+    {
+      "filename": "05-edge-cleaned-preferred-wordmark.mp4",
+      "label": "Edge-cleaned preferred wordmark",
+      "source_commit": "149efd9e9e8b2c58a287a5506d1f83e87262e0c2",
+      "source_asset": {
+        "path": "apps/wordmark-demo/assets/blaine-wordmark-source.png",
+        "sha256": "d7938109c90f7c8f5fb74b9b5f6637068f03c39e3889b1ad76c3293211f49048"
+      },
+      "render": {
+        "mode": "adaptive",
+        "background": "source",
+        "internal_resolution": "1920x1080",
+        "output_resolution": "1920x1080",
+        "fps": 60,
+        "frame_count": 360,
+        "duration_seconds": 6,
+        "clock": "offline fixed-step frame_index/60",
+        "particle_count": 247142
+      },
+      "encoding": {
+        "container": "mp4",
+        "codec": "h264/libx264",
+        "pixel_format": "yuv420p",
+        "preset": "slow",
+        "crf": 10,
+        "threads": 1,
+        "audio": false
+      },
+      "validation": {
+        "raw_repeat_sha256": "ed6845cf021ae0c5bae0c5533e45e73064ae959ed0a811405c2dc32d74cda7ae",
+        "byte_identical_repeat_encode": true,
+        "ffprobe": "PASS",
+        "full_decode": "PASS"
+      },
+      "artifact": {
+        "sha256": "c5cc6563c2b4ed8bce1e3da79cfe1b25518cd9c4f819f1e601b56faf4dc6d5fa",
+        "bytes": 94973196
+      },
+      "representative_frame": {
+        "path": "evidence/05-edge-cleaned-preferred-wordmark-frame-0300.png",
+        "sha256": "824ea91664e40fcd25e3611d934c8e2467ceeb80226f3579f3aad8543a2b9095"
+      }
+    }
+  ]
+}

@@ -44,3 +44,5 @@ target is implemented by this documentation phase. No third-party dependency or 
 - [Website-derived `blAIne` / `Home Platform` artwork revision](docs/wordmark-particle-proof.md) —
   literal and adaptive deterministic particle assembly derived from the original local website,
   with an exact source-composite convergence for smooth settled contours.
+- [Governed wordmark history export](docs/wordmark-history-export.md) — reproducible offline
+  1920×1080 H.264 exports of every preserved runnable wordmark revision.
