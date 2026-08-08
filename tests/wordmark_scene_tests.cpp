@@ -61,10 +61,10 @@ void require_same_draw_data(const std::vector<DrawParticle>& first,
 void png_decode_and_source_characteristics_are_exact()
 {
     const SourceImage image = load_source();
-    require(image.width() == 369, "source PNG width changed");
-    require(image.height() == 121, "source PNG height changed");
-    require(image.pixels().size() == 44'649, "source PNG pixel count changed");
-    require(image.pixel(0, 0) == RgbaPixel{15, 18, 23, 255},
+    require(image.width() == 1'672, "source PNG width changed");
+    require(image.height() == 941, "source PNG height changed");
+    require(image.pixels().size() == 1'573'352, "source PNG pixel count changed");
+    require(image.pixel(0, 0) == RgbaPixel{2, 3, 6, 255},
             "source PNG top-left pixel changed");
 
     for (const RgbaPixel& pixel : image.pixels())
@@ -77,12 +77,14 @@ void literal_targets_are_per_meaningful_source_pixel()
 {
     const SourceImage image = load_source();
     const WordmarkTargets literal = WordmarkTargets::derive(image, DensityMode::literal);
-    require(literal.background() == RgbaPixel{16, 20, 25, 255},
+    require(literal.background() == RgbaPixel{2, 3, 5, 255},
             "four-corner background average changed");
     require(literal.sampling_step() == 1, "literal sampling step changed");
-    require(literal.targets().size() == 12'369, "literal visible-pixel count changed");
+    require(literal.targets().size() == 120'397, "literal visible-pixel count changed");
 
     std::size_t cyan = 0;
+    std::size_t primary_line = 0;
+    std::size_t home_platform_line = 0;
     for (const ImageTarget& target : literal.targets())
     {
         const auto x = static_cast<std::size_t>(
@@ -95,8 +97,18 @@ void literal_targets_are_per_meaningful_source_pixel()
         {
             ++cyan;
         }
+        if (y < 540)
+        {
+            ++primary_line;
+        }
+        else
+        {
+            ++home_platform_line;
+        }
     }
-    require(cyan == 6'971, "literal cyan-region classification changed");
+    require(cyan == 57'044, "literal cyan-region classification changed");
+    require(primary_line == 110'646, "primary blAIne target count changed");
+    require(home_platform_line == 9'751, "Home Platform target count changed");
 }
 
 void adaptive_density_is_deterministic_and_source_derived()
@@ -105,7 +117,7 @@ void adaptive_density_is_deterministic_and_source_derived()
     const WordmarkTargets first = WordmarkTargets::derive(image, DensityMode::adaptive);
     const WordmarkTargets second = WordmarkTargets::derive(image, DensityMode::adaptive);
     require(first.sampling_step() == 2, "adaptive sampling step changed");
-    require(first.targets().size() == 3'265, "adaptive target count changed");
+    require(first.targets().size() == 31'282, "adaptive target count changed");
     require(first.targets().size() == second.targets().size(),
             "adaptive target count is nondeterministic");
 
@@ -132,8 +144,8 @@ void adaptive_density_is_deterministic_and_source_derived()
 
 void aspect_fit_preserves_source_proportions_at_hd_sizes()
 {
-    const Placement native = blaine::demo::aspect_fit(369, 121, 1280.0F, 800.0F);
-    const Placement hd = blaine::demo::aspect_fit(369, 121, 1920.0F, 1080.0F);
+    const Placement native = blaine::demo::aspect_fit(1'672, 941, 1280.0F, 800.0F);
+    const Placement hd = blaine::demo::aspect_fit(1'672, 941, 1920.0F, 1080.0F);
 
     require_close(native.width, 1152.0, "native placement width changed");
     require(native.left >= 0.0F && native.top >= 0.0F,
@@ -141,12 +153,12 @@ void aspect_fit_preserves_source_proportions_at_hd_sizes()
     require(native.left + native.width <= 1280.0F &&
                 native.top + native.height <= 800.0F,
             "native placement exceeds drawable bounds");
-    require_close(native.width / native.height, 369.0 / 121.0,
+    require_close(native.width / native.height, 1672.0 / 941.0,
                   "native placement changed artwork proportions");
-    require_close(hd.width, 1728.0, "1080p placement width changed");
+    require_close(hd.height, 972.0, "1080p placement height changed");
     require(hd.left + hd.width <= 1920.0F && hd.top + hd.height <= 1080.0F,
             "1080p placement exceeds output bounds");
-    require_close(hd.width / hd.height, 369.0 / 121.0,
+    require_close(hd.width / hd.height, 1672.0 / 941.0,
                   "1080p placement changed artwork proportions");
 }
 
@@ -157,7 +169,7 @@ void scene_motion_restart_and_scaling_are_deterministic()
     WordmarkScene first{targets};
     WordmarkScene second{targets};
 
-    require(first.particle_count() == 3'265, "adaptive scene particle count changed");
+    require(first.particle_count() == 31'282, "adaptive scene particle count changed");
     require_same_draw_data(first.draw_data(1280.0F, 800.0F),
                            second.draw_data(1280.0F, 800.0F));
     first.update(1.25);
@@ -180,7 +192,7 @@ void assembled_draw_data_preserves_colors_and_bounds()
     scene.update(4.0);
     require(scene.assembled(), "scene did not assemble at four seconds");
 
-    const Placement placement = blaine::demo::aspect_fit(369, 121, 1280.0F, 800.0F);
+    const Placement placement = blaine::demo::aspect_fit(1'672, 941, 1280.0F, 800.0F);
     std::size_t cyan = 0;
     for (const DrawParticle& particle : scene.draw_data(1280.0F, 800.0F))
     {
@@ -194,7 +206,7 @@ void assembled_draw_data_preserves_colors_and_bounds()
             ++cyan;
         }
     }
-    require(cyan == 6'971, "assembled cyan-region count changed");
+    require(cyan == 57'044, "assembled cyan-region count changed");
 }
 
 void alpha_rule_and_invalid_inputs_are_rejected_deterministically()

@@ -81,7 +81,7 @@ class WindowAndRenderer
 public:
     WindowAndRenderer()
     {
-        window_ = SDL_CreateWindow("blAIne HD Image-Derived Particle Proof",
+        window_ = SDL_CreateWindow("blAIne / Home Platform Particle Proof",
                                    SDL_WINDOWPOS_CENTERED,
                                    SDL_WINDOWPOS_CENTERED,
                                    default_window_width,
@@ -254,10 +254,12 @@ private:
 void render_scene(SDL_Renderer* renderer,
                   CircleBatch& batch,
                   const blaine::demo::WordmarkScene& scene,
+                  const blaine::demo::RgbaPixel& background,
                   int width,
                   int height)
 {
-    SDL_SetRenderDrawColor(renderer, 16, 20, 25, 255);
+    SDL_SetRenderDrawColor(
+        renderer, background.red, background.green, background.blue, background.alpha);
     SDL_RenderClear(renderer);
     const std::vector<blaine::demo::DrawParticle> particles =
         scene.draw_data(static_cast<float>(width), static_cast<float>(height));
@@ -268,6 +270,7 @@ void render_scene(SDL_Renderer* renderer,
 void save_capture(SDL_Renderer* renderer,
                   CircleBatch& batch,
                   const blaine::demo::WordmarkScene& scene,
+                  const blaine::demo::RgbaPixel& background,
                   const std::filesystem::path& path,
                   Dimensions dimensions)
 {
@@ -288,7 +291,7 @@ void save_capture(SDL_Renderer* renderer,
         throw std::runtime_error{"capture target selection failed: " + error};
     }
 
-    render_scene(renderer, batch, scene, dimensions.width, dimensions.height);
+    render_scene(renderer, batch, scene, background, dimensions.width, dimensions.height);
     SDL_Surface* surface = SDL_CreateRGBSurfaceWithFormat(
         0, dimensions.width, dimensions.height, 32, SDL_PIXELFORMAT_ARGB8888);
     if (surface == nullptr)
@@ -457,12 +460,22 @@ int main(int argc, char** argv)
                 reported_drawable = true;
             }
 
-            render_scene(renderer, batch, scene, drawable_width, drawable_height);
+            render_scene(renderer,
+                         batch,
+                         scene,
+                         targets.background(),
+                         drawable_width,
+                         drawable_height);
 
             if (!capture_path.empty() && !captured &&
                 scene.assembled() && scene.elapsed_seconds() >= 5.0)
             {
-                save_capture(renderer, batch, scene, capture_path, capture_dimensions);
+                save_capture(renderer,
+                             batch,
+                             scene,
+                             targets.background(),
+                             capture_path,
+                             capture_dimensions);
                 captured = true;
                 std::cout << "capture=" << capture_path.string()
                           << " size=" << capture_dimensions.width << 'x'

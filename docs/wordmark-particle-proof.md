@@ -1,62 +1,66 @@
-# HD image-derived `blAIne` wordmark particle revision
+# HD `blAIne` / `Home Platform` artwork particle revision
 
-## Status and source provenance
+## Status and exact source provenance
 
-This is a governed revision candidate for owner visual review, not an accepted renderer or merged
-feature. It replaces the provisional 35-by-7 mask on this revision branch with the exact
-owner-provided artwork copied to
-`apps/wordmark-demo/assets/blaine-wordmark-source.png`.
+This governed revision candidate replaces the prior 369-by-121 single-line artwork with the exact
+owner-downloaded two-line composition. It is evidence for owner visual review, not an accepted
+renderer or merged feature.
 
-- Owner source: `/home/deck/Pictures/Screenshots/blAIne.png`
-- Repository copy: 24,695 bytes, PNG, 369 by 121, 8-bit RGBA
-- SHA-256: `f3bf3f482783e691ebda84f5311fa6636f810fd4a64b3831439f08fab3320330`
-- Publication authority: bounded governed use in this revision under GACP handoff
-  `d718a4c4060c6bab735162ec12fc15a5eec826cd`; no broader rights claim is made
+- Owner source: `/home/deck/Downloads/ChatGPT Image Aug 8, 2026, 02_21_28 PM.png`
+- Repository copy: `apps/wordmark-demo/assets/blaine-wordmark-source.png`
+- Source characteristics: 911,433 bytes, PNG, 1672 by 941, 8-bit RGB
+- Decoded characteristics: 1,573,352 RGBA pixels, all with alpha 255
+- SHA-256: `36f72f7ff66d717987452083970deede81d1441411ebb09dee898e6f24266f66`
+- Publication authority: bounded governed use under GACP handoff
+  `dba641313b88ae374ba2db9c16b8c1f061572f84`; no broader rights claim is made
 
-The PNG is fully opaque, including its dark background. The decoder therefore samples the four
-corner pixels, averages them to RGBA `(16, 20, 25, 255)`, and defines a meaningful visible artwork
-pixel as alpha at least 16 with a maximum RGB-channel distance greater than 16 from that background.
-This deterministic rule retains antialiased contours and the bounded blue halo while excluding the
-opaque screenshot background.
+The tracked PNG is byte-identical to the exact owner file. Visual inspection confirms the intended
+stylized `blAIne` primary line and `Home Platform` secondary line on a dark charcoal background,
+with pale outer lettering and cyan/blue `AI` treatment.
 
-## Density modes
+## Deterministic extraction and density
 
-- `literal`: one target for every meaningful visible source pixel. This produces 12,369 particles.
-  Each target retains the source pixel's exact center coordinate and RGBA value.
-- `adaptive`: one target for each occupied 2-by-2 source block. The strongest-background-contrast
-  pixel wins deterministically, retaining an actual source coordinate and RGBA value. This produces
-  3,265 particles.
+The source is fully opaque. The decoder averages its four corner pixels to RGBA `(2, 3, 5, 255)`.
+A meaningful visible artwork pixel has alpha at least 16 and a maximum RGB-channel distance greater
+than 16 from that sampled background. This retains the complete primary and secondary lettering and
+bounded blue glow without emitting the subtle background texture as a field of particles.
+
+- `literal`: one target at the exact center of every meaningful source pixel, preserving its actual
+  RGBA. This produces 120,397 particles: 110,646 in the primary-line region and 9,751 in the
+  `Home Platform` region. Of the total, 57,044 source pixels receive cyan-region classification.
+- `adaptive`: one target per occupied 2-by-2 source block. The strongest-background-contrast actual
+  source pixel wins with row-major tie breaking, preserving its coordinate and RGBA. This produces
+  31,282 particles, including 14,521 cyan-region targets.
 
 Both modes use normalized source coordinates. Placement fits 90 percent of the actual drawable or
-capture surface while preserving the 369:121 aspect ratio, centering the complete artwork, and
-avoiding clipping. The default fullscreen-desktop window uses the Steam Deck's native 1280 by 800
-drawable. `F11` switches to a resizable window, and the renderer re-queries the actual framebuffer
-every frame. An off-screen render target provides deterministic output through at least 1920 by 1080
-independently of the physical display size.
+capture surface while preserving the 1672:941 aspect ratio, centering both lines, and avoiding
+clipping. The default fullscreen-desktop window uses the Steam Deck's native 1280-by-800 drawable.
+`F11` switches to a resizable window, and the renderer re-queries the framebuffer every frame. An
+off-screen target provides deterministic 1920-by-1080 output without changing artwork proportions.
 
 ## Bounded implementation
 
-The existing particle core still owns count, age, lifecycle, and restart state. A stable seed assigns
-normalized edge starts and curved four-second assembly motion. The assembled state holds until
+The existing particle core owns count, age, lifecycle, and restart state. A stable seed assigns
+normalized edge starts and curved four-second assembly motion. The assembled composition holds until
 restart or exit. `R` or Space replays the same motion; `F11` toggles fullscreen; Escape, `Q`, or
 closing the window exits.
 
-A generated antialiased circle texture and `SDL_RenderGeometry` draw all cyan halos in one batch and
-all particles in one batch. The scene therefore uses two particle draw submissions per frame rather
-than one heavyweight submission per particle. Cyan classification derives from source color; halo
-alpha is capped at 24 and radius at 2.9 times the particle radius to preserve legibility.
+A generated antialiased circle texture and `SDL_RenderGeometry` batch all cyan halos in one
+submission and all particles in a second submission. Background clearing now uses the source-derived
+four-corner average. Source color and opacity remain authoritative; cyan halo alpha stays capped at
+24 and radius at 2.9 times particle radius.
 
-This slice does not add a general renderer abstraction, GPU simulation, shader system, 3D, editor,
-audio, timeline, project I/O, AI, export, deployment, networking, or asset-library architecture.
+This slice does not add a general renderer, GPU simulation, shader system, 3D, editor, timeline,
+audio, audio reactivity, project I/O, AI, export, deployment, networking, asset-library architecture,
+or new particle-material behavior.
 
 ## Dependencies and licenses
 
-The implementation uses existing system and SDK components only:
+The dependency set is unchanged and uses installed components only:
 
-- SteamOS `sdl2-compat` 2.32.56-2, Zlib license, for the window, input, render target, batched geometry,
-  and framebuffer readback;
-- `libpng` 1.6.58, libpng-2.0 license, for deterministic RGBA decoding through its simplified API;
-- zlib 1.3.1 as libpng's existing system dependency.
+- SteamOS `sdl2-compat` 2.32.56-2, Zlib license;
+- `libpng` 1.6.58, libpng-2.0 license;
+- zlib 1.3.1 as libpng's existing dependency.
 
 Nothing is vendored and no operating-system package is installed or changed.
 
@@ -71,24 +75,24 @@ ctest --test-dir build/wordmark --output-on-failure
 ./build/wordmark/apps/wordmark-demo/blaine-wordmark-demo --mode adaptive
 
 ./build/wordmark/apps/wordmark-demo/blaine-wordmark-demo \
-  --mode literal --capture literal-1080p.bmp --capture-size 1920x1080
+  --mode literal --capture home-platform-1080p.bmp --capture-size 1920x1080
 ```
 
-`--capture` saves an assembled BMP after a one-second hold. `--capture-size` accepts positive sizes
-up to 7680 by 4320 and renders through an off-screen target without changing artwork proportions.
+`--capture` saves the assembled framebuffer after a one-second hold. `--capture-size` accepts
+positive sizes through 7680 by 4320 and renders through the same deterministic off-screen path.
 
-## Review evidence
+## Review evidence and observed Deck behavior
 
-- [Literal mode at native 1280×800](evidence/wordmark-hd-literal-1280x800.png)
-- [Adaptive mode at native 1280×800](evidence/wordmark-hd-adaptive-1280x800.png)
-- [Literal mode at 1920×1080](evidence/wordmark-hd-literal-1920x1080.png)
+- [Literal mode at native 1280×800](evidence/wordmark-home-platform-literal-1280x800.png)
+- [Literal mode at 1920×1080](evidence/wordmark-home-platform-literal-1920x1080.png)
 
-These captures are runtime evidence, not self-acceptance of recognizability or brand fidelity. Final
-visual acceptance and any merge into `main` remain separate owner gates. The earlier dot-matrix proof
-remains preserved on its original governed branch.
+The native literal run rendered 120,397 particles with two particle draw submissions on the actual
+1280-by-800 Deck drawable. Its five-second capture run measured 24.120 ms average and 124.854 ms
+maximum observed frame interval; the maximum includes startup/capture work. The 1080p capture run
+measured 23.758 ms average and 63.093 ms maximum while the interactive window remained native size.
+Literal mode was therefore the highest-fidelity practical real-time review mode for this slice.
 
-On the Steam Deck's native 1280-by-800 drawable, the captured five-second runs measured 11.043 ms
-average / 14.230 ms maximum frame interval in adaptive mode and 11.235 ms average / 22.816 ms maximum
-in literal mode. Both used two particle draw submissions per frame and exited cleanly. These are
-bounded observations from the review runs, not a general performance guarantee or a claim of 4K
-real-time readiness.
+Both images were inspected for complete `blAIne` / `Home Platform` wording, recognizable source
+typography, correct spacing and capitalization, source-derived pale/cyan colors, bounded glow,
+unchanged proportions, and absence of clipping or coarse-grid loss at normal viewing size. These
+findings are execution evidence only; final visual acceptance and any merge remain owner gates.
