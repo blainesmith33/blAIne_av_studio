@@ -1,9 +1,11 @@
 #include <blaine/demo/wordmark_scene.hpp>
 
+#include <png.h>
+
 #include <algorithm>
+#include <array>
 #include <cmath>
 #include <limits>
-#include <sstream>
 #include <stdexcept>
 #include <string>
 #include <utility>
@@ -13,10 +15,10 @@ namespace blaine::demo
 namespace
 {
 
-constexpr std::size_t subdivisions = 3;
 constexpr double assembly_seconds = 4.0;
 constexpr double fade_seconds = 0.65;
 constexpr double pi = 3.14159265358979323846;
+constexpr float artwork_fill = 0.90F;
 
 class StableRandom
 {
@@ -44,209 +46,291 @@ private:
     std::uint64_t state_;
 };
 
-std::vector<std::string> split_row(const std::string& line)
-{
-    std::istringstream stream{line};
-    std::vector<std::string> glyphs;
-    std::string glyph;
-    while (stream >> glyph)
-    {
-        glyphs.push_back(glyph);
-    }
-    return glyphs;
-}
-
 double smoothstep(double value) noexcept
 {
     const double bounded = std::clamp(value, 0.0, 1.0);
     return bounded * bounded * (3.0 - 2.0 * bounded);
 }
 
-std::uint8_t alpha_byte(double value) noexcept
+std::uint8_t scaled_alpha(std::uint8_t source_alpha, double opacity) noexcept
 {
-    const double bounded = std::clamp(value, 0.0, 1.0);
-    return static_cast<std::uint8_t>(std::lround(bounded * 255.0));
+    const double bounded = std::clamp(opacity, 0.0, 1.0);
+    return static_cast<std::uint8_t>(
+        std::lround(static_cast<double>(source_alpha) * bounded));
 }
 
-}
-
-WordmarkMask WordmarkMask::parse(std::istream& input)
+int background_distance(const RgbaPixel& pixel, const RgbaPixel& background) noexcept
 {
-    WordmarkMask mask;
-    std::vector<std::vector<std::string>> rows;
-    std::string line;
-
-    while (std::getline(input, line))
-    {
-        if (line.starts_with("; wordmark="))
-        {
-            mask.wordmark_ = line.substr(std::string{"; wordmark="}.size());
-            continue;
-        }
-
-        if (line.empty() || line.front() == ';')
-        {
-            continue;
-        }
-
-        std::vector<std::string> glyphs = split_row(line);
-        if (!glyphs.empty())
-        {
-            rows.push_back(std::move(glyphs));
-        }
-    }
-
-    if (mask.wordmark_ != "blAIne")
-    {
-        throw std::invalid_argument{"wordmark mask must identify blAIne"};
-    }
-
-    if (rows.empty())
-    {
-        throw std::invalid_argument{"wordmark mask has no pixel rows"};
-    }
-
-    const std::size_t glyph_count = rows.front().size();
-    if (glyph_count == 0)
-    {
-        throw std::invalid_argument{"wordmark mask has no glyphs"};
-    }
-
-    std::vector<std::size_t> glyph_widths;
-    glyph_widths.reserve(glyph_count);
-    for (const std::string& glyph : rows.front())
-    {
-        glyph_widths.push_back(glyph.size());
-    }
-
-    for (std::size_t row_index = 0; row_index < rows.size(); ++row_index)
-    {
-        const std::vector<std::string>& glyphs = rows[row_index];
-        if (glyphs.size() != glyph_count)
-        {
-            throw std::invalid_argument{"wordmark mask glyph count differs between rows"};
-        }
-
-        std::size_t column_offset = 0;
-        for (std::size_t glyph_index = 0; glyph_index < glyphs.size(); ++glyph_index)
-        {
-            const std::string& glyph = glyphs[glyph_index];
-            if (glyph.size() != glyph_widths[glyph_index])
-            {
-                throw std::invalid_argument{"wordmark mask glyph width differs between rows"};
-            }
-
-            for (std::size_t column = 0; column < glyph.size(); ++column)
-            {
-                const char value = glyph[column];
-                if (value == '#')
-                {
-                    mask.cells_.push_back(
-                        MaskCell{column_offset + column, row_index, WordmarkColor::pale});
-                }
-                else if (value == '@')
-                {
-                    mask.cells_.push_back(
-                        MaskCell{column_offset + column, row_index, WordmarkColor::cyan});
-                }
-                else if (value != '.')
-                {
-                    throw std::invalid_argument{"wordmark mask contains an unsupported character"};
-                }
-            }
-
-            column_offset += glyph.size();
-            if (glyph_index + 1 < glyphs.size())
-            {
-                ++column_offset;
-            }
-        }
-
-        if (row_index == 0)
-        {
-            mask.width_ = column_offset;
-        }
-        else if (column_offset != mask.width_)
-        {
-            throw std::invalid_argument{"wordmark mask row width differs"};
-        }
-    }
-
-    if (mask.cells_.empty())
-    {
-        throw std::invalid_argument{"wordmark mask has no particle targets"};
-    }
-
-    mask.height_ = rows.size();
-    return mask;
+    const int red = std::abs(static_cast<int>(pixel.red) - static_cast<int>(background.red));
+    const int green = std::abs(static_cast<int>(pixel.green) - static_cast<int>(background.green));
+    const int blue = std::abs(static_cast<int>(pixel.blue) - static_cast<int>(background.blue));
+    return std::max({red, green, blue});
 }
 
-const std::string& WordmarkMask::wordmark() const noexcept
+bool meaningful(const RgbaPixel& pixel, const RgbaPixel& background) noexcept
 {
-    return wordmark_;
+    return pixel.alpha >= WordmarkTargets::meaningful_alpha_minimum &&
+           background_distance(pixel, background) >
+               WordmarkTargets::background_distance_minimum;
 }
 
-std::size_t WordmarkMask::width() const noexcept
+bool cyan_region(const RgbaPixel& pixel) noexcept
+{
+    return static_cast<int>(pixel.blue) > static_cast<int>(pixel.red) + 20 &&
+           static_cast<int>(pixel.green) > static_cast<int>(pixel.red) + 10;
+}
+
+RgbaPixel corner_average(const SourceImage& image)
+{
+    const std::array<RgbaPixel, 4> corners{
+        image.pixel(0, 0),
+        image.pixel(image.width() - 1, 0),
+        image.pixel(0, image.height() - 1),
+        image.pixel(image.width() - 1, image.height() - 1),
+    };
+
+    unsigned int red = 0;
+    unsigned int green = 0;
+    unsigned int blue = 0;
+    unsigned int alpha = 0;
+    for (const RgbaPixel& corner : corners)
+    {
+        red += corner.red;
+        green += corner.green;
+        blue += corner.blue;
+        alpha += corner.alpha;
+    }
+
+    return RgbaPixel{
+        static_cast<std::uint8_t>((red + 2U) / 4U),
+        static_cast<std::uint8_t>((green + 2U) / 4U),
+        static_cast<std::uint8_t>((blue + 2U) / 4U),
+        static_cast<std::uint8_t>((alpha + 2U) / 4U),
+    };
+}
+
+ImageTarget make_target(std::size_t x,
+                        std::size_t y,
+                        const RgbaPixel& pixel,
+                        std::size_t width,
+                        std::size_t height) noexcept
+{
+    return ImageTarget{
+        (static_cast<float>(x) + 0.5F) / static_cast<float>(width),
+        (static_cast<float>(y) + 0.5F) / static_cast<float>(height),
+        pixel,
+        cyan_region(pixel),
+    };
+}
+
+}
+
+SourceImage SourceImage::load_png(const std::filesystem::path& path)
+{
+    png_image image{};
+    image.version = PNG_IMAGE_VERSION;
+    const std::string path_text = path.string();
+    if (png_image_begin_read_from_file(&image, path_text.c_str()) == 0)
+    {
+        const std::string message = image.message;
+        png_image_free(&image);
+        throw std::runtime_error{"PNG read failed: " + message};
+    }
+
+    image.format = PNG_FORMAT_RGBA;
+    std::vector<png_byte> raw(PNG_IMAGE_SIZE(image));
+    if (png_image_finish_read(&image, nullptr, raw.data(), 0, nullptr) == 0)
+    {
+        const std::string message = image.message;
+        png_image_free(&image);
+        throw std::runtime_error{"PNG decode failed: " + message};
+    }
+
+    const std::size_t width = image.width;
+    const std::size_t height = image.height;
+    png_image_free(&image);
+
+    std::vector<RgbaPixel> pixels;
+    pixels.reserve(width * height);
+    for (std::size_t offset = 0; offset < raw.size(); offset += 4)
+    {
+        pixels.push_back(RgbaPixel{raw[offset], raw[offset + 1], raw[offset + 2], raw[offset + 3]});
+    }
+
+    return SourceImage{width, height, std::move(pixels)};
+}
+
+SourceImage::SourceImage(std::size_t width,
+                         std::size_t height,
+                         std::vector<RgbaPixel> pixels)
+    : width_{width},
+      height_{height},
+      pixels_{std::move(pixels)}
+{
+    if (width_ == 0 || height_ == 0 ||
+        width_ > std::numeric_limits<std::size_t>::max() / height_ ||
+        pixels_.size() != width_ * height_)
+    {
+        throw std::invalid_argument{"source image dimensions and pixel count must agree"};
+    }
+}
+
+std::size_t SourceImage::width() const noexcept
 {
     return width_;
 }
 
-std::size_t WordmarkMask::height() const noexcept
+std::size_t SourceImage::height() const noexcept
 {
     return height_;
 }
 
-const std::vector<MaskCell>& WordmarkMask::cells() const noexcept
+const std::vector<RgbaPixel>& SourceImage::pixels() const noexcept
 {
-    return cells_;
+    return pixels_;
 }
 
-WordmarkScene::WordmarkScene(const WordmarkMask& mask,
-                             float viewport_width,
-                             float viewport_height,
-                             std::uint64_t seed)
+const RgbaPixel& SourceImage::pixel(std::size_t x, std::size_t y) const
+{
+    if (x >= width_ || y >= height_)
+    {
+        throw std::out_of_range{"source image pixel coordinate is out of range"};
+    }
+    return pixels_[y * width_ + x];
+}
+
+WordmarkTargets WordmarkTargets::derive(const SourceImage& image, DensityMode mode)
+{
+    WordmarkTargets result;
+    result.source_width_ = image.width();
+    result.source_height_ = image.height();
+    result.mode_ = mode;
+    result.sampling_step_ = mode == DensityMode::literal ? 1U : 2U;
+    result.background_ = corner_average(image);
+
+    for (std::size_t block_y = 0; block_y < image.height(); block_y += result.sampling_step_)
+    {
+        for (std::size_t block_x = 0; block_x < image.width(); block_x += result.sampling_step_)
+        {
+            const RgbaPixel* selected = nullptr;
+            std::size_t selected_x = 0;
+            std::size_t selected_y = 0;
+            int selected_distance = -1;
+
+            const std::size_t end_y = std::min(image.height(), block_y + result.sampling_step_);
+            const std::size_t end_x = std::min(image.width(), block_x + result.sampling_step_);
+            for (std::size_t y = block_y; y < end_y; ++y)
+            {
+                for (std::size_t x = block_x; x < end_x; ++x)
+                {
+                    const RgbaPixel& pixel = image.pixel(x, y);
+                    if (!meaningful(pixel, result.background_))
+                    {
+                        continue;
+                    }
+
+                    const int distance = background_distance(pixel, result.background_);
+                    if (distance > selected_distance)
+                    {
+                        selected = &pixel;
+                        selected_x = x;
+                        selected_y = y;
+                        selected_distance = distance;
+                    }
+                }
+            }
+
+            if (selected != nullptr)
+            {
+                result.targets_.push_back(make_target(selected_x,
+                                                      selected_y,
+                                                      *selected,
+                                                      image.width(),
+                                                      image.height()));
+            }
+        }
+    }
+
+    if (result.targets_.empty())
+    {
+        throw std::invalid_argument{"source image contains no meaningful visible pixels"};
+    }
+
+    return result;
+}
+
+std::size_t WordmarkTargets::source_width() const noexcept
+{
+    return source_width_;
+}
+
+std::size_t WordmarkTargets::source_height() const noexcept
+{
+    return source_height_;
+}
+
+DensityMode WordmarkTargets::mode() const noexcept
+{
+    return mode_;
+}
+
+std::size_t WordmarkTargets::sampling_step() const noexcept
+{
+    return sampling_step_;
+}
+
+const RgbaPixel& WordmarkTargets::background() const noexcept
+{
+    return background_;
+}
+
+const std::vector<ImageTarget>& WordmarkTargets::targets() const noexcept
+{
+    return targets_;
+}
+
+Placement aspect_fit(std::size_t source_width,
+                     std::size_t source_height,
+                     float viewport_width,
+                     float viewport_height)
+{
+    if (source_width == 0 || source_height == 0 ||
+        !std::isfinite(viewport_width) || !std::isfinite(viewport_height) ||
+        viewport_width <= 0.0F || viewport_height <= 0.0F)
+    {
+        throw std::invalid_argument{"source and viewport dimensions must be finite and positive"};
+    }
+
+    const float scale = std::min(
+        viewport_width * artwork_fill / static_cast<float>(source_width),
+        viewport_height * artwork_fill / static_cast<float>(source_height));
+    const float placed_width = static_cast<float>(source_width) * scale;
+    const float placed_height = static_cast<float>(source_height) * scale;
+    return Placement{
+        (viewport_width - placed_width) * 0.5F,
+        (viewport_height - placed_height) * 0.5F,
+        placed_width,
+        placed_height,
+        scale,
+    };
+}
+
+WordmarkScene::WordmarkScene(const WordmarkTargets& targets, std::uint64_t seed)
     : particle_core_{blaine::particles::EmitterConfig{
           .initial_particle = blaine::particles::Particle{
               .lifetime_seconds = 3600.0,
           },
           .particles_per_second = 0.0,
-          .max_particles = mask.cells().size() * subdivisions * subdivisions,
-      }}
+          .max_particles = targets.targets().size(),
+      }},
+      source_width_{targets.source_width()},
+      source_height_{targets.source_height()},
+      mode_{targets.mode()}
 {
-    if (!std::isfinite(viewport_width) || !std::isfinite(viewport_height) ||
-        viewport_width <= 0.0F || viewport_height <= 0.0F)
+    targets_.reserve(targets.targets().size());
+    for (const ImageTarget& target : targets.targets())
     {
-        throw std::invalid_argument{"wordmark viewport must be finite and positive"};
-    }
-
-    const float horizontal_scale = (viewport_width - 100.0F) / static_cast<float>(mask.width());
-    const float vertical_scale = (viewport_height - 180.0F) / static_cast<float>(mask.height());
-    const float cell_scale = std::max(1.0F, std::min(horizontal_scale, vertical_scale));
-    const float mark_width = static_cast<float>(mask.width()) * cell_scale;
-    const float mark_height = static_cast<float>(mask.height()) * cell_scale;
-    const float left = (viewport_width - mark_width) * 0.5F;
-    const float top = (viewport_height - mark_height) * 0.5F;
-
-    targets_.reserve(mask.cells().size() * subdivisions * subdivisions);
-    for (const MaskCell& cell : mask.cells())
-    {
-        for (std::size_t y = 0; y < subdivisions; ++y)
-        {
-            for (std::size_t x = 0; x < subdivisions; ++x)
-            {
-                const float sub_x = static_cast<float>(x + 1) /
-                                    static_cast<float>(subdivisions + 1);
-                const float sub_y = static_cast<float>(y + 1) /
-                                    static_cast<float>(subdivisions + 1);
-                targets_.push_back(Target{
-                    .position = Point{
-                        left + (static_cast<float>(cell.column) + sub_x) * cell_scale,
-                        top + (static_cast<float>(cell.row) + sub_y) * cell_scale,
-                    },
-                    .color = cell.color,
-                });
-            }
-        }
+        targets_.push_back(Target{target});
     }
 
     StableRandom random{seed};
@@ -258,7 +342,7 @@ WordmarkScene::WordmarkScene(const WordmarkMask& mask,
 
     starts_.reserve(targets_.size());
     arcs_.reserve(targets_.size());
-    constexpr float margin = 24.0F;
+    constexpr float margin = 0.025F;
     for (std::size_t index = 0; index < targets_.size(); ++index)
     {
         const std::uint64_t edge = random.next() % 4U;
@@ -266,28 +350,25 @@ WordmarkScene::WordmarkScene(const WordmarkMask& mask,
         Point start;
         if (edge == 0U)
         {
-            start = Point{margin + across * (viewport_width - 2.0F * margin), margin};
+            start = Point{margin + across * (1.0F - 2.0F * margin), margin};
         }
         else if (edge == 1U)
         {
-            start = Point{viewport_width - margin,
-                          margin + across * (viewport_height - 2.0F * margin)};
+            start = Point{1.0F - margin, margin + across * (1.0F - 2.0F * margin)};
         }
         else if (edge == 2U)
         {
-            start = Point{margin + across * (viewport_width - 2.0F * margin),
-                          viewport_height - margin};
+            start = Point{margin + across * (1.0F - 2.0F * margin), 1.0F - margin};
         }
         else
         {
-            start = Point{margin,
-                          margin + across * (viewport_height - 2.0F * margin)};
+            start = Point{margin, margin + across * (1.0F - 2.0F * margin)};
         }
         starts_.push_back(start);
 
         arcs_.push_back(Point{
-            static_cast<float>((random.unit() * 2.0 - 1.0) * 85.0),
-            static_cast<float>((random.unit() * 2.0 - 1.0) * 85.0),
+            static_cast<float>((random.unit() * 2.0 - 1.0) * 0.075),
+            static_cast<float>((random.unit() * 2.0 - 1.0) * 0.075),
         });
     }
 
@@ -301,7 +382,7 @@ void WordmarkScene::restart()
     {
         if (!particle_core_.spawn())
         {
-            throw std::logic_error{"particle core capacity rejected a wordmark target"};
+            throw std::logic_error{"particle core capacity rejected an image-derived target"};
         }
     }
 }
@@ -311,13 +392,18 @@ void WordmarkScene::update(double timestep_seconds)
     particle_core_.update(timestep_seconds);
 }
 
-std::vector<DrawParticle> WordmarkScene::draw_data() const
+std::vector<DrawParticle> WordmarkScene::draw_data(float viewport_width,
+                                                   float viewport_height) const
 {
+    const Placement placement = aspect_fit(source_width_, source_height_, viewport_width, viewport_height);
     const double elapsed = elapsed_seconds();
     const double progress = smoothstep(elapsed / assembly_seconds);
     const double fade = smoothstep(elapsed / fade_seconds);
     const double arc_strength = std::sin(pi * progress);
-    const std::uint8_t alpha = alpha_byte(0.18 + 0.82 * fade);
+    const float arc_scale = std::min(viewport_width, viewport_height);
+    const float target_radius = mode_ == DensityMode::literal
+                                    ? std::clamp(placement.source_pixel_scale * 0.43F, 0.75F, 3.0F)
+                                    : std::clamp(placement.source_pixel_scale * 0.84F, 1.1F, 5.5F);
 
     std::vector<DrawParticle> result;
     result.reserve(targets_.size());
@@ -326,17 +412,24 @@ std::vector<DrawParticle> WordmarkScene::draw_data() const
         const Point& start = starts_[index];
         const Target& target = targets_[index];
         const Point& arc = arcs_[index];
-        const bool cyan = target.color == WordmarkColor::cyan;
+        const float start_x = start.x * viewport_width;
+        const float start_y = start.y * viewport_height;
+        const float target_x = placement.left + target.image.normalized_x * placement.width;
+        const float target_y = placement.top + target.image.normalized_y * placement.height;
 
         result.push_back(DrawParticle{
-            .x = static_cast<float>(start.x + (target.position.x - start.x) * progress +
-                                    arc.x * arc_strength),
-            .y = static_cast<float>(start.y + (target.position.y - start.y) * progress +
-                                    arc.y * arc_strength),
-            .radius = static_cast<float>(1.2 + 0.9 * progress),
-            .color = cyan ? DrawColor{36, 203, 255, alpha}
-                          : DrawColor{220, 228, 236, alpha},
-            .glow = cyan,
+            static_cast<float>(start_x + (target_x - start_x) * progress +
+                               arc.x * arc_scale * arc_strength),
+            static_cast<float>(start_y + (target_y - start_y) * progress +
+                               arc.y * arc_scale * arc_strength),
+            static_cast<float>(0.65F + (target_radius - 0.65F) * progress),
+            DrawColor{
+                target.image.color.red,
+                target.image.color.green,
+                target.image.color.blue,
+                scaled_alpha(target.image.color.alpha, 0.15 + 0.85 * fade),
+            },
+            target.image.cyan_region,
         });
     }
 
@@ -357,6 +450,11 @@ double WordmarkScene::elapsed_seconds() const noexcept
 std::size_t WordmarkScene::particle_count() const noexcept
 {
     return particle_core_.particle_count();
+}
+
+DensityMode WordmarkScene::mode() const noexcept
+{
+    return mode_;
 }
 
 }

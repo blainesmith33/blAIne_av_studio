@@ -36,7 +36,7 @@ target_link_libraries(
 target_compile_definitions(
     blaine-wordmark-tests
     PRIVATE
-        BLAINE_WORDMARK_MASK_PATH="${PROJECT_BINARY_DIR}/apps/wordmark-demo/blaine-wordmark.mask"
+        BLAINE_WORDMARK_SOURCE_PATH="${PROJECT_BINARY_DIR}/apps/wordmark-demo/blaine-wordmark-source.png"
 )
 
 target_compile_options(

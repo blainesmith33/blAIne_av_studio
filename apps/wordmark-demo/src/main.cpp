@@ -3,20 +3,58 @@
 #include <SDL.h>
 
 #include <algorithm>
+#include <charconv>
 #include <cmath>
 #include <cstdint>
 #include <filesystem>
-#include <fstream>
+#include <iomanip>
 #include <iostream>
+#include <limits>
 #include <stdexcept>
 #include <string>
 #include <string_view>
+#include <system_error>
+#include <vector>
 
 namespace
 {
 
-constexpr int viewport_width = 960;
-constexpr int viewport_height = 540;
+constexpr int default_window_width = 1280;
+constexpr int default_window_height = 800;
+constexpr int circle_texture_size = 32;
+
+struct Dimensions
+{
+    int width{};
+    int height{};
+};
+
+const char* mode_name(blaine::demo::DensityMode mode) noexcept
+{
+    return mode == blaine::demo::DensityMode::literal ? "literal" : "adaptive";
+}
+
+Dimensions parse_dimensions(std::string_view text)
+{
+    const std::size_t separator = text.find('x');
+    if (separator == std::string_view::npos)
+    {
+        throw std::invalid_argument{"dimensions must use WIDTHxHEIGHT"};
+    }
+
+    Dimensions result;
+    const auto width_result = std::from_chars(text.data(), text.data() + separator, result.width);
+    const auto height_result = std::from_chars(
+        text.data() + separator + 1, text.data() + text.size(), result.height);
+    if (width_result.ec != std::errc{} || width_result.ptr != text.data() + separator ||
+        height_result.ec != std::errc{} || height_result.ptr != text.data() + text.size() ||
+        result.width <= 0 || result.height <= 0 ||
+        result.width > 7680 || result.height > 4320)
+    {
+        throw std::invalid_argument{"capture dimensions must be positive and at most 7680x4320"};
+    }
+    return result;
+}
 
 class SdlSession
 {
@@ -43,22 +81,26 @@ class WindowAndRenderer
 public:
     WindowAndRenderer()
     {
-        window_ = SDL_CreateWindow("blAIne Wordmark Particle Proof",
+        window_ = SDL_CreateWindow("blAIne HD Image-Derived Particle Proof",
                                    SDL_WINDOWPOS_CENTERED,
                                    SDL_WINDOWPOS_CENTERED,
-                                   viewport_width,
-                                   viewport_height,
-                                   SDL_WINDOW_SHOWN | SDL_WINDOW_ALLOW_HIGHDPI);
+                                   default_window_width,
+                                   default_window_height,
+                                   SDL_WINDOW_SHOWN | SDL_WINDOW_RESIZABLE |
+                                       SDL_WINDOW_ALLOW_HIGHDPI |
+                                       SDL_WINDOW_FULLSCREEN_DESKTOP);
         if (window_ == nullptr)
         {
             throw std::runtime_error{std::string{"window creation failed: "} + SDL_GetError()};
         }
 
         renderer_ = SDL_CreateRenderer(
-            window_, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC);
+            window_, -1, SDL_RENDERER_ACCELERATED | SDL_RENDERER_PRESENTVSYNC |
+                             SDL_RENDERER_TARGETTEXTURE);
         if (renderer_ == nullptr)
         {
-            renderer_ = SDL_CreateRenderer(window_, -1, SDL_RENDERER_SOFTWARE);
+            renderer_ = SDL_CreateRenderer(
+                window_, -1, SDL_RENDERER_SOFTWARE | SDL_RENDERER_TARGETTEXTURE);
         }
         if (renderer_ == nullptr)
         {
@@ -66,7 +108,6 @@ public:
         }
 
         SDL_SetRenderDrawBlendMode(renderer_, SDL_BLENDMODE_BLEND);
-        SDL_RenderSetLogicalSize(renderer_, viewport_width, viewport_height);
     }
 
     ~WindowAndRenderer()
@@ -89,90 +130,205 @@ public:
         return renderer_;
     }
 
+    void toggle_fullscreen()
+    {
+        fullscreen_ = !fullscreen_;
+        if (SDL_SetWindowFullscreen(
+                window_, fullscreen_ ? SDL_WINDOW_FULLSCREEN_DESKTOP : 0) != 0)
+        {
+            fullscreen_ = !fullscreen_;
+            throw std::runtime_error{std::string{"fullscreen toggle failed: "} + SDL_GetError()};
+        }
+    }
+
 private:
     SDL_Window* window_{};
     SDL_Renderer* renderer_{};
+    bool fullscreen_{true};
 };
 
-void draw_circle(SDL_Renderer* renderer, int center_x, int center_y, int radius)
+class CircleBatch
 {
-    for (int y = -radius; y <= radius; ++y)
+public:
+    explicit CircleBatch(SDL_Renderer* renderer)
+        : renderer_{renderer}
     {
-        const int width = static_cast<int>(
-            std::floor(std::sqrt(static_cast<double>(radius * radius - y * y))));
-        SDL_RenderDrawLine(renderer, center_x - width, center_y + y, center_x + width, center_y + y);
-    }
-}
-
-void render_scene(SDL_Renderer* renderer, const std::vector<blaine::demo::DrawParticle>& particles)
-{
-    SDL_SetRenderDrawColor(renderer, 5, 9, 17, 255);
-    SDL_RenderClear(renderer);
-
-    for (const blaine::demo::DrawParticle& particle : particles)
-    {
-        if (!particle.glow)
+        SDL_Surface* surface = SDL_CreateRGBSurfaceWithFormat(
+            0, circle_texture_size, circle_texture_size, 32, SDL_PIXELFORMAT_RGBA32);
+        if (surface == nullptr)
         {
-            continue;
+            throw std::runtime_error{std::string{"circle surface creation failed: "} +
+                                     SDL_GetError()};
         }
 
-        SDL_SetRenderDrawColor(renderer, 16, 145, 255, 18);
-        draw_circle(renderer,
-                    static_cast<int>(std::lround(particle.x)),
-                    static_cast<int>(std::lround(particle.y)),
-                    std::max(3, static_cast<int>(std::lround(particle.radius * 3.5F))));
+        auto* pixels = static_cast<std::uint32_t*>(surface->pixels);
+        const int pitch_pixels = surface->pitch / static_cast<int>(sizeof(std::uint32_t));
+        constexpr float center = (static_cast<float>(circle_texture_size) - 1.0F) * 0.5F;
+        constexpr float radius = center - 0.5F;
+        for (int y = 0; y < circle_texture_size; ++y)
+        {
+            for (int x = 0; x < circle_texture_size; ++x)
+            {
+                const float dx = static_cast<float>(x) - center;
+                const float dy = static_cast<float>(y) - center;
+                const float distance = std::sqrt(dx * dx + dy * dy);
+                const float coverage = std::clamp(radius + 0.75F - distance, 0.0F, 1.0F);
+                const auto alpha = static_cast<std::uint8_t>(std::lround(coverage * 255.0F));
+                pixels[y * pitch_pixels + x] =
+                    SDL_MapRGBA(surface->format, 255, 255, 255, alpha);
+            }
+        }
+
+        texture_ = SDL_CreateTextureFromSurface(renderer_, surface);
+        SDL_FreeSurface(surface);
+        if (texture_ == nullptr)
+        {
+            throw std::runtime_error{std::string{"circle texture creation failed: "} +
+                                     SDL_GetError()};
+        }
+        SDL_SetTextureBlendMode(texture_, SDL_BLENDMODE_BLEND);
     }
 
-    for (const blaine::demo::DrawParticle& particle : particles)
+    ~CircleBatch()
     {
-        SDL_SetRenderDrawColor(renderer,
-                               particle.color.red,
-                               particle.color.green,
-                               particle.color.blue,
-                               particle.color.alpha);
-        draw_circle(renderer,
-                    static_cast<int>(std::lround(particle.x)),
-                    static_cast<int>(std::lround(particle.y)),
-                    std::max(1, static_cast<int>(std::lround(particle.radius))));
+        if (texture_ != nullptr)
+        {
+            SDL_DestroyTexture(texture_);
+        }
     }
+
+    CircleBatch(const CircleBatch&) = delete;
+    CircleBatch& operator=(const CircleBatch&) = delete;
+
+    void draw(const std::vector<blaine::demo::DrawParticle>& particles, bool glow_pass)
+    {
+        vertices_.clear();
+        indices_.clear();
+        vertices_.reserve(particles.size() * 4U);
+        indices_.reserve(particles.size() * 6U);
+
+        for (const blaine::demo::DrawParticle& particle : particles)
+        {
+            if (glow_pass && !particle.glow)
+            {
+                continue;
+            }
+
+            const float radius = glow_pass ? particle.radius * 2.9F : particle.radius;
+            SDL_Color color{
+                particle.color.red,
+                particle.color.green,
+                particle.color.blue,
+                glow_pass
+                    ? static_cast<std::uint8_t>(std::min<int>(24, particle.color.alpha / 9))
+                    : particle.color.alpha,
+            };
+            const int base = static_cast<int>(vertices_.size());
+            vertices_.push_back(SDL_Vertex{{particle.x - radius, particle.y - radius}, color, {0.0F, 0.0F}});
+            vertices_.push_back(SDL_Vertex{{particle.x + radius, particle.y - radius}, color, {1.0F, 0.0F}});
+            vertices_.push_back(SDL_Vertex{{particle.x + radius, particle.y + radius}, color, {1.0F, 1.0F}});
+            vertices_.push_back(SDL_Vertex{{particle.x - radius, particle.y + radius}, color, {0.0F, 1.0F}});
+            indices_.insert(indices_.end(), {base, base + 1, base + 2, base, base + 2, base + 3});
+        }
+
+        if (!vertices_.empty() &&
+            SDL_RenderGeometry(renderer_,
+                               texture_,
+                               vertices_.data(),
+                               static_cast<int>(vertices_.size()),
+                               indices_.data(),
+                               static_cast<int>(indices_.size())) != 0)
+        {
+            throw std::runtime_error{std::string{"batched particle rendering failed: "} +
+                                     SDL_GetError()};
+        }
+    }
+
+private:
+    SDL_Renderer* renderer_{};
+    SDL_Texture* texture_{};
+    std::vector<SDL_Vertex> vertices_;
+    std::vector<int> indices_;
+};
+
+void render_scene(SDL_Renderer* renderer,
+                  CircleBatch& batch,
+                  const blaine::demo::WordmarkScene& scene,
+                  int width,
+                  int height)
+{
+    SDL_SetRenderDrawColor(renderer, 16, 20, 25, 255);
+    SDL_RenderClear(renderer);
+    const std::vector<blaine::demo::DrawParticle> particles =
+        scene.draw_data(static_cast<float>(width), static_cast<float>(height));
+    batch.draw(particles, true);
+    batch.draw(particles, false);
 }
 
-void save_screenshot(SDL_Renderer* renderer, const std::filesystem::path& path)
+void save_capture(SDL_Renderer* renderer,
+                  CircleBatch& batch,
+                  const blaine::demo::WordmarkScene& scene,
+                  const std::filesystem::path& path,
+                  Dimensions dimensions)
 {
-    SDL_Surface* surface = SDL_CreateRGBSurfaceWithFormat(
-        0, viewport_width, viewport_height, 32, SDL_PIXELFORMAT_ARGB8888);
-    if (surface == nullptr)
+    SDL_Texture* target = SDL_CreateTexture(renderer,
+                                            SDL_PIXELFORMAT_ARGB8888,
+                                            SDL_TEXTUREACCESS_TARGET,
+                                            dimensions.width,
+                                            dimensions.height);
+    if (target == nullptr)
     {
-        throw std::runtime_error{std::string{"screenshot surface creation failed: "} +
-                                 SDL_GetError()};
+        throw std::runtime_error{std::string{"capture target creation failed: "} + SDL_GetError()};
     }
 
-    const int read_result = SDL_RenderReadPixels(renderer,
-                                                  nullptr,
-                                                  SDL_PIXELFORMAT_ARGB8888,
-                                                  surface->pixels,
-                                                  surface->pitch);
-    if (read_result != 0)
+    if (SDL_SetRenderTarget(renderer, target) != 0)
+    {
+        const std::string error = SDL_GetError();
+        SDL_DestroyTexture(target);
+        throw std::runtime_error{"capture target selection failed: " + error};
+    }
+
+    render_scene(renderer, batch, scene, dimensions.width, dimensions.height);
+    SDL_Surface* surface = SDL_CreateRGBSurfaceWithFormat(
+        0, dimensions.width, dimensions.height, 32, SDL_PIXELFORMAT_ARGB8888);
+    if (surface == nullptr)
+    {
+        SDL_SetRenderTarget(renderer, nullptr);
+        SDL_DestroyTexture(target);
+        throw std::runtime_error{std::string{"capture surface creation failed: "} + SDL_GetError()};
+    }
+
+    if (SDL_RenderReadPixels(renderer,
+                             nullptr,
+                             SDL_PIXELFORMAT_ARGB8888,
+                             surface->pixels,
+                             surface->pitch) != 0)
     {
         const std::string error = SDL_GetError();
         SDL_FreeSurface(surface);
-        throw std::runtime_error{std::string{"screenshot read failed: "} + error};
+        SDL_SetRenderTarget(renderer, nullptr);
+        SDL_DestroyTexture(target);
+        throw std::runtime_error{"capture read failed: " + error};
     }
 
     if (SDL_SaveBMP(surface, path.string().c_str()) != 0)
     {
         const std::string error = SDL_GetError();
         SDL_FreeSurface(surface);
-        throw std::runtime_error{std::string{"screenshot write failed: "} + error};
+        SDL_SetRenderTarget(renderer, nullptr);
+        SDL_DestroyTexture(target);
+        throw std::runtime_error{"capture write failed: " + error};
     }
 
     SDL_FreeSurface(surface);
+    SDL_SetRenderTarget(renderer, nullptr);
+    SDL_DestroyTexture(target);
 }
 
-std::filesystem::path mask_path(const char* executable)
+std::filesystem::path source_path(const char* executable)
 {
     return std::filesystem::absolute(std::filesystem::path{executable}).parent_path() /
-           "blaine-wordmark.mask";
+           "blaine-wordmark-source.png";
 }
 
 }
@@ -181,18 +337,43 @@ int main(int argc, char** argv)
 {
     try
     {
+        blaine::demo::DensityMode mode = blaine::demo::DensityMode::adaptive;
         std::filesystem::path capture_path;
+        Dimensions capture_dimensions{default_window_width, default_window_height};
+
         for (int index = 1; index < argc; ++index)
         {
             const std::string_view argument{argv[index]};
-            if (argument == "--capture" && index + 1 < argc)
+            if (argument == "--mode" && index + 1 < argc)
+            {
+                const std::string_view value{argv[++index]};
+                if (value == "literal")
+                {
+                    mode = blaine::demo::DensityMode::literal;
+                }
+                else if (value == "adaptive")
+                {
+                    mode = blaine::demo::DensityMode::adaptive;
+                }
+                else
+                {
+                    throw std::invalid_argument{"mode must be literal or adaptive"};
+                }
+            }
+            else if (argument == "--capture" && index + 1 < argc)
             {
                 capture_path = argv[++index];
             }
+            else if (argument == "--capture-size" && index + 1 < argc)
+            {
+                capture_dimensions = parse_dimensions(argv[++index]);
+            }
             else if (argument == "--help")
             {
-                std::cout << "Usage: blaine-wordmark-demo [--capture screenshot.bmp]\n"
-                          << "Controls: R or Space restarts; Escape or Q exits.\n";
+                std::cout << "Usage: blaine-wordmark-demo [--mode literal|adaptive] "
+                             "[--capture screenshot.bmp] [--capture-size WIDTHxHEIGHT]\n"
+                          << "Default window: 1280x800. Controls: R or Space restarts; "
+                             "F11 toggles fullscreen; Escape or Q exits.\n";
                 return 0;
             }
             else
@@ -201,26 +382,29 @@ int main(int argc, char** argv)
             }
         }
 
-        std::ifstream mask_file{mask_path(argv[0])};
-        if (!mask_file)
-        {
-            throw std::runtime_error{"unable to open the provisional blAIne wordmark mask"};
-        }
-
-        const blaine::demo::WordmarkMask mask = blaine::demo::WordmarkMask::parse(mask_file);
-        blaine::demo::WordmarkScene scene{
-            mask, static_cast<float>(viewport_width), static_cast<float>(viewport_height)};
+        const blaine::demo::SourceImage image =
+            blaine::demo::SourceImage::load_png(source_path(argv[0]));
+        const blaine::demo::WordmarkTargets targets =
+            blaine::demo::WordmarkTargets::derive(image, mode);
+        blaine::demo::WordmarkScene scene{targets};
 
         SdlSession session;
         WindowAndRenderer display;
         SDL_Renderer* renderer = display.renderer();
+        CircleBatch batch{renderer};
 
         bool running = true;
         bool captured = false;
+        bool reported_drawable = false;
         std::uint64_t previous_counter = SDL_GetPerformanceCounter();
+        const std::uint64_t start_counter = previous_counter;
         const double counter_frequency = static_cast<double>(SDL_GetPerformanceFrequency());
+        std::size_t frame_count = 0;
+        double maximum_frame_milliseconds = 0.0;
 
-        std::cout << "wordmark=blAIne particles=" << scene.particle_count()
+        std::cout << "mode=" << mode_name(mode)
+                  << " source=" << image.width() << 'x' << image.height()
+                  << " particles=" << scene.particle_count()
                   << " seed=" << blaine::demo::WordmarkScene::default_seed << '\n';
 
         while (running)
@@ -244,35 +428,65 @@ int main(int argc, char** argv)
                         scene.restart();
                         std::cout << "wordmark replay restarted\n";
                     }
+                    else if (key == SDLK_F11)
+                    {
+                        display.toggle_fullscreen();
+                    }
                 }
             }
 
             const std::uint64_t current_counter = SDL_GetPerformanceCounter();
-            const double timestep = std::min(
-                0.05,
-                static_cast<double>(current_counter - previous_counter) / counter_frequency);
+            const double unbounded_timestep =
+                static_cast<double>(current_counter - previous_counter) / counter_frequency;
+            const double timestep = std::min(0.05, unbounded_timestep);
             previous_counter = current_counter;
+            maximum_frame_milliseconds =
+                std::max(maximum_frame_milliseconds, unbounded_timestep * 1000.0);
             scene.update(timestep);
 
-            render_scene(renderer, scene.draw_data());
+            int drawable_width = 0;
+            int drawable_height = 0;
+            if (SDL_GetRendererOutputSize(renderer, &drawable_width, &drawable_height) != 0 ||
+                drawable_width <= 0 || drawable_height <= 0)
+            {
+                throw std::runtime_error{std::string{"drawable-size query failed: "} + SDL_GetError()};
+            }
+            if (!reported_drawable)
+            {
+                std::cout << "drawable=" << drawable_width << 'x' << drawable_height << '\n';
+                reported_drawable = true;
+            }
+
+            render_scene(renderer, batch, scene, drawable_width, drawable_height);
 
             if (!capture_path.empty() && !captured &&
                 scene.assembled() && scene.elapsed_seconds() >= 5.0)
             {
-                save_screenshot(renderer, capture_path);
+                save_capture(renderer, batch, scene, capture_path, capture_dimensions);
                 captured = true;
-                std::cout << "assembled screenshot captured\n";
+                std::cout << "capture=" << capture_path.string()
+                          << " size=" << capture_dimensions.width << 'x'
+                          << capture_dimensions.height << '\n';
             }
 
             SDL_RenderPresent(renderer);
-
+            ++frame_count;
             if (captured)
             {
                 running = false;
             }
         }
 
-        std::cout << "wordmark demo exited cleanly\n";
+        const double total_seconds =
+            static_cast<double>(SDL_GetPerformanceCounter() - start_counter) / counter_frequency;
+        const double average_frame_milliseconds =
+            frame_count == 0 ? 0.0 : total_seconds * 1000.0 / static_cast<double>(frame_count);
+        std::cout << std::fixed << std::setprecision(3)
+                  << "frames=" << frame_count
+                  << " average_frame_ms=" << average_frame_milliseconds
+                  << " max_frame_ms=" << maximum_frame_milliseconds
+                  << " particle_draw_submissions=2\n"
+                  << "wordmark demo exited cleanly\n";
         return 0;
     }
     catch (const std::exception& error)

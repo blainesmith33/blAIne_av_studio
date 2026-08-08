@@ -4,6 +4,8 @@ add_library(
     src/wordmark_scene.cpp
 )
 
+find_package(PNG REQUIRED)
+
 target_include_directories(
     blaine_wordmark_demo_model
     PUBLIC
@@ -14,6 +16,7 @@ target_link_libraries(
     blaine_wordmark_demo_model
     PUBLIC
         blaine_av
+        PNG::PNG
 )
 
 target_compile_options(
@@ -27,8 +30,8 @@ target_compile_options(
 option(BLAINE_BUILD_WORDMARK_DEMO "Build the SDL2 wordmark particle proof" ON)
 
 configure_file(
-    assets/blaine-wordmark.mask
-    ${CMAKE_CURRENT_BINARY_DIR}/blaine-wordmark.mask
+    assets/blaine-wordmark-source.png
+    ${CMAKE_CURRENT_BINARY_DIR}/blaine-wordmark-source.png
     COPYONLY
 )
 
