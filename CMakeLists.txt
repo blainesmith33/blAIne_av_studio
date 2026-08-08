@@ -15,6 +15,7 @@ include(CTest)
 
 add_subdirectory(engine)
 add_subdirectory(apps/studio)
+add_subdirectory(apps/wordmark-demo)
 
 if(BUILD_TESTING)
     add_subdirectory(tests)

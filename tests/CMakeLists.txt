@@ -21,3 +21,33 @@ add_test(
     NAME particle-core
     COMMAND blaine-particle-tests
 )
+
+add_executable(
+    blaine-wordmark-tests
+    wordmark_scene_tests.cpp
+)
+
+target_link_libraries(
+    blaine-wordmark-tests
+    PRIVATE
+        blaine_wordmark_demo_model
+)
+
+target_compile_definitions(
+    blaine-wordmark-tests
+    PRIVATE
+        BLAINE_WORDMARK_MASK_PATH="${PROJECT_BINARY_DIR}/apps/wordmark-demo/blaine-wordmark.mask"
+)
+
+target_compile_options(
+    blaine-wordmark-tests
+    PRIVATE
+        -Wall
+        -Wextra
+        -Wpedantic
+)
+
+add_test(
+    NAME wordmark-scene
+    COMMAND blaine-wordmark-tests
+)
