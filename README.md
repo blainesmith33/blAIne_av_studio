@@ -36,3 +36,8 @@ four provenance classes:
 
 No renderer, audio backend, timeline engine, editor, AI integration, export pipeline, or deployment
 target is implemented by this documentation phase. No third-party dependency or license is selected.
+
+## Governed implementation slices
+
+- [Particle-core foundation](docs/particle-core.md) — a CPU-only deterministic particle simulation
+  boundary, currently proposed on its governed implementation branch for owner review.

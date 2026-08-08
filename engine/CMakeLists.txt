@@ -2,6 +2,7 @@ add_library(
     blaine_av
     STATIC
     src/core/engine.cpp
+    src/particles/particle_system.cpp
 )
 
 target_include_directories(
