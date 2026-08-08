@@ -81,7 +81,7 @@ class WindowAndRenderer
 public:
     WindowAndRenderer()
     {
-        window_ = SDL_CreateWindow("blAIne / Home Platform Particle Proof",
+        window_ = SDL_CreateWindow("blAIne Website Brand Particle Proof",
                                    SDL_WINDOWPOS_CENTERED,
                                    SDL_WINDOWPOS_CENTERED,
                                    default_window_width,
