@@ -122,6 +122,8 @@ public:
 
     [[nodiscard]] std::vector<DrawParticle> draw_data(float viewport_width,
                                                       float viewport_height) const;
+    [[nodiscard]] double clean_composite_opacity() const noexcept;
+    [[nodiscard]] double particle_opacity() const noexcept;
     [[nodiscard]] bool assembled() const noexcept;
     [[nodiscard]] double elapsed_seconds() const noexcept;
     [[nodiscard]] std::size_t particle_count() const noexcept;

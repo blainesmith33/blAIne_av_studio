@@ -56,6 +56,19 @@ Dimensions parse_dimensions(std::string_view text)
     return result;
 }
 
+double parse_capture_time(std::string_view text)
+{
+    double result = 0.0;
+    const auto parsed = std::from_chars(
+        text.data(), text.data() + text.size(), result, std::chars_format::general);
+    if (parsed.ec != std::errc{} || parsed.ptr != text.data() + text.size() ||
+        !std::isfinite(result) || result < 0.0 || result > 3'600.0)
+    {
+        throw std::invalid_argument{"capture time must be between 0 and 3600 seconds"};
+    }
+    return result;
+}
+
 class SdlSession
 {
 public:
@@ -209,7 +222,7 @@ public:
 
         for (const blaine::demo::DrawParticle& particle : particles)
         {
-            if (glow_pass && !particle.glow)
+            if (particle.color.alpha == 0 || (glow_pass && !particle.glow))
             {
                 continue;
             }
@@ -251,8 +264,89 @@ private:
     std::vector<int> indices_;
 };
 
+class CleanComposite
+{
+public:
+    CleanComposite(SDL_Renderer* renderer, const blaine::demo::SourceImage& image)
+        : renderer_{renderer},
+          source_width_{image.width()},
+          source_height_{image.height()}
+    {
+        static_assert(sizeof(blaine::demo::RgbaPixel) == 4);
+        texture_ = SDL_CreateTexture(renderer_,
+                                     SDL_PIXELFORMAT_RGBA32,
+                                     SDL_TEXTUREACCESS_STATIC,
+                                     static_cast<int>(source_width_),
+                                     static_cast<int>(source_height_));
+        if (texture_ == nullptr)
+        {
+            throw std::runtime_error{std::string{"clean composite texture creation failed: "} +
+                                     SDL_GetError()};
+        }
+        if (SDL_UpdateTexture(texture_,
+                             nullptr,
+                             image.pixels().data(),
+                             static_cast<int>(source_width_ * sizeof(blaine::demo::RgbaPixel))) != 0 ||
+            SDL_SetTextureBlendMode(texture_, SDL_BLENDMODE_BLEND) != 0 ||
+            SDL_SetTextureScaleMode(texture_, SDL_ScaleModeLinear) != 0)
+        {
+            const std::string error = SDL_GetError();
+            SDL_DestroyTexture(texture_);
+            texture_ = nullptr;
+            throw std::runtime_error{"clean composite texture setup failed: " + error};
+        }
+    }
+
+    ~CleanComposite()
+    {
+        if (texture_ != nullptr)
+        {
+            SDL_DestroyTexture(texture_);
+        }
+    }
+
+    CleanComposite(const CleanComposite&) = delete;
+    CleanComposite& operator=(const CleanComposite&) = delete;
+
+    void draw(const blaine::demo::WordmarkScene& scene, int width, int height)
+    {
+        const double opacity = scene.clean_composite_opacity();
+        if (opacity <= 0.0)
+        {
+            return;
+        }
+
+        const auto alpha = static_cast<std::uint8_t>(std::lround(opacity * 255.0));
+        if (SDL_SetTextureAlphaMod(texture_, alpha) != 0)
+        {
+            throw std::runtime_error{std::string{"clean composite alpha failed: "} +
+                                     SDL_GetError()};
+        }
+        const blaine::demo::Placement placement = blaine::demo::aspect_fit(
+            source_width_, source_height_, static_cast<float>(width), static_cast<float>(height));
+        const SDL_FRect destination{
+            placement.left,
+            placement.top,
+            placement.width,
+            placement.height,
+        };
+        if (SDL_RenderCopyF(renderer_, texture_, nullptr, &destination) != 0)
+        {
+            throw std::runtime_error{std::string{"clean composite rendering failed: "} +
+                                     SDL_GetError()};
+        }
+    }
+
+private:
+    SDL_Renderer* renderer_{};
+    SDL_Texture* texture_{};
+    std::size_t source_width_{};
+    std::size_t source_height_{};
+};
+
 void render_scene(SDL_Renderer* renderer,
                   CircleBatch& batch,
+                  CleanComposite& composite,
                   const blaine::demo::WordmarkScene& scene,
                   const blaine::demo::RgbaPixel& background,
                   int width,
@@ -265,10 +359,12 @@ void render_scene(SDL_Renderer* renderer,
         scene.draw_data(static_cast<float>(width), static_cast<float>(height));
     batch.draw(particles, true);
     batch.draw(particles, false);
+    composite.draw(scene, width, height);
 }
 
 void save_capture(SDL_Renderer* renderer,
                   CircleBatch& batch,
+                  CleanComposite& composite,
                   const blaine::demo::WordmarkScene& scene,
                   const blaine::demo::RgbaPixel& background,
                   const std::filesystem::path& path,
@@ -291,7 +387,13 @@ void save_capture(SDL_Renderer* renderer,
         throw std::runtime_error{"capture target selection failed: " + error};
     }
 
-    render_scene(renderer, batch, scene, background, dimensions.width, dimensions.height);
+    render_scene(renderer,
+                 batch,
+                 composite,
+                 scene,
+                 background,
+                 dimensions.width,
+                 dimensions.height);
     SDL_Surface* surface = SDL_CreateRGBSurfaceWithFormat(
         0, dimensions.width, dimensions.height, 32, SDL_PIXELFORMAT_ARGB8888);
     if (surface == nullptr)
@@ -343,6 +445,7 @@ int main(int argc, char** argv)
         blaine::demo::DensityMode mode = blaine::demo::DensityMode::adaptive;
         std::filesystem::path capture_path;
         Dimensions capture_dimensions{default_window_width, default_window_height};
+        double capture_time_seconds = 5.0;
 
         for (int index = 1; index < argc; ++index)
         {
@@ -371,10 +474,15 @@ int main(int argc, char** argv)
             {
                 capture_dimensions = parse_dimensions(argv[++index]);
             }
+            else if (argument == "--capture-time" && index + 1 < argc)
+            {
+                capture_time_seconds = parse_capture_time(argv[++index]);
+            }
             else if (argument == "--help")
             {
                 std::cout << "Usage: blaine-wordmark-demo [--mode literal|adaptive] "
-                             "[--capture screenshot.bmp] [--capture-size WIDTHxHEIGHT]\n"
+                             "[--capture screenshot.bmp] [--capture-size WIDTHxHEIGHT] "
+                             "[--capture-time SECONDS]\n"
                           << "Default window: 1280x800. Controls: R or Space restarts; "
                              "F11 toggles fullscreen; Escape or Q exits.\n";
                 return 0;
@@ -395,6 +503,7 @@ int main(int argc, char** argv)
         WindowAndRenderer display;
         SDL_Renderer* renderer = display.renderer();
         CircleBatch batch{renderer};
+        CleanComposite composite{renderer, image};
 
         bool running = true;
         bool captured = false;
@@ -462,16 +571,20 @@ int main(int argc, char** argv)
 
             render_scene(renderer,
                          batch,
+                         composite,
                          scene,
                          targets.background(),
                          drawable_width,
                          drawable_height);
 
             if (!capture_path.empty() && !captured &&
-                scene.assembled() && scene.elapsed_seconds() >= 5.0)
+                scene.elapsed_seconds() >= capture_time_seconds)
             {
+                scene.restart();
+                scene.update(capture_time_seconds);
                 save_capture(renderer,
                              batch,
+                             composite,
                              scene,
                              targets.background(),
                              capture_path,
@@ -479,7 +592,8 @@ int main(int argc, char** argv)
                 captured = true;
                 std::cout << "capture=" << capture_path.string()
                           << " size=" << capture_dimensions.width << 'x'
-                          << capture_dimensions.height << '\n';
+                          << capture_dimensions.height
+                          << " time=" << capture_time_seconds << '\n';
             }
 
             SDL_RenderPresent(renderer);
@@ -498,7 +612,9 @@ int main(int argc, char** argv)
                   << "frames=" << frame_count
                   << " average_frame_ms=" << average_frame_milliseconds
                   << " max_frame_ms=" << maximum_frame_milliseconds
-                  << " particle_draw_submissions=2\n"
+                  << " maximum_particle_draw_submissions=2"
+                  << " clean_composite_submissions=1"
+                  << " settled_draw_submissions=1\n"
                   << "wordmark demo exited cleanly\n";
         return 0;
     }

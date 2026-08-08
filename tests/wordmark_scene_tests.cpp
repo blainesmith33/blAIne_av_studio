@@ -184,6 +184,71 @@ void scene_motion_restart_and_scaling_are_deterministic()
                            second.draw_data(1920.0F, 1080.0F));
 }
 
+void settlement_progresses_without_pop_and_holds_exactly()
+{
+    const SourceImage image = load_source();
+    const WordmarkTargets targets = WordmarkTargets::derive(image, DensityMode::adaptive);
+    WordmarkScene scene{targets};
+
+    require_close(scene.clean_composite_opacity(), 0.0,
+                  "clean composite was visible at restart");
+    require_close(scene.particle_opacity(), 1.0,
+                  "particles were not fully visible at restart");
+
+    scene.update(3.15);
+    require_close(scene.clean_composite_opacity(), 0.0,
+                  "clean composite started before final convergence");
+
+    double prior_composite = scene.clean_composite_opacity();
+    for (int step = 0; step < 4; ++step)
+    {
+        scene.update(0.2125);
+        require(scene.clean_composite_opacity() > prior_composite,
+                "clean composite opacity did not progress continuously");
+        require_close(scene.clean_composite_opacity() + scene.particle_opacity(), 1.0,
+                      "particle and clean-composite opacity did not crossfade exactly");
+        prior_composite = scene.clean_composite_opacity();
+    }
+
+    scene.update(0.001);
+
+    require(scene.assembled(), "scene did not settle at four seconds");
+    require_close(scene.clean_composite_opacity(), 1.0,
+                  "clean composite did not reach full opacity at settlement");
+    require_close(scene.particle_opacity(), 0.0,
+                  "particle layer remained visible at settlement");
+
+    const auto settled = scene.draw_data(1280.0F, 800.0F);
+    scene.update(1.0);
+    const auto held = scene.draw_data(1280.0F, 800.0F);
+    require_same_draw_data(settled, held);
+
+    const Placement placement = blaine::demo::aspect_fit(3'840, 2'160, 1280.0F, 800.0F);
+    for (const DrawParticle& particle : settled)
+    {
+        const double source_x =
+            (static_cast<double>(particle.x) - placement.left) /
+                placement.source_pixel_scale -
+            0.5;
+        const double source_y =
+            (static_cast<double>(particle.y) - placement.top) /
+                placement.source_pixel_scale -
+            0.5;
+        require_close(source_x, std::round(source_x),
+                      "settled x retained positional jitter");
+        require_close(source_y, std::round(source_y),
+                      "settled y retained positional jitter");
+        require(particle.color.alpha == 0,
+                "settled particle geometry could still roughen the clean contour");
+    }
+
+    scene.restart();
+    require_close(scene.clean_composite_opacity(), 0.0,
+                  "restart did not hide clean composite");
+    require_close(scene.particle_opacity(), 1.0,
+                  "restart did not restore particle visibility");
+}
+
 void assembled_draw_data_preserves_colors_and_bounds()
 {
     const SourceImage image = load_source();
@@ -200,7 +265,17 @@ void assembled_draw_data_preserves_colors_and_bounds()
                 "assembled x is outside aspect-fit placement");
         require(particle.y >= placement.top && particle.y <= placement.top + placement.height,
                 "assembled y is outside aspect-fit placement");
-        require(particle.color.alpha == 255, "assembled source opacity was not preserved");
+        require(particle.color.alpha == 0,
+                "settled particle layer did not yield to clean source reconstruction");
+        const auto source_x = static_cast<std::size_t>(std::lround(
+            (particle.x - placement.left) / placement.source_pixel_scale - 0.5F));
+        const auto source_y = static_cast<std::size_t>(std::lround(
+            (particle.y - placement.top) / placement.source_pixel_scale - 0.5F));
+        const RgbaPixel& source = image.pixel(source_x, source_y);
+        require(particle.color.red == source.red &&
+                    particle.color.green == source.green &&
+                    particle.color.blue == source.blue,
+                "settled convergence changed source-derived particle color");
         if (particle.glow)
         {
             ++cyan;
@@ -266,6 +341,7 @@ int main()
         adaptive_density_is_deterministic_and_source_derived();
         aspect_fit_preserves_source_proportions_at_hd_sizes();
         scene_motion_restart_and_scaling_are_deterministic();
+        settlement_progresses_without_pop_and_holds_exactly();
         assembled_draw_data_preserves_colors_and_bounds();
         alpha_rule_and_invalid_inputs_are_rejected_deterministically();
     }

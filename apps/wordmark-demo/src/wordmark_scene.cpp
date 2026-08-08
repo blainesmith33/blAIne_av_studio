@@ -17,6 +17,8 @@ namespace
 
 constexpr double assembly_seconds = 4.0;
 constexpr double fade_seconds = 0.65;
+constexpr double clean_reveal_start_seconds = 3.15;
+constexpr double clean_reveal_seconds = assembly_seconds - clean_reveal_start_seconds;
 constexpr double pi = 3.14159265358979323846;
 constexpr float artwork_fill = 0.90F;
 
@@ -400,6 +402,8 @@ std::vector<DrawParticle> WordmarkScene::draw_data(float viewport_width,
     const double progress = smoothstep(elapsed / assembly_seconds);
     const double fade = smoothstep(elapsed / fade_seconds);
     const double arc_strength = std::sin(pi * progress);
+    const double particle_visibility = particle_opacity();
+    const double contour_scale = 1.0 - 0.35 * clean_composite_opacity();
     const float arc_scale = std::min(viewport_width, viewport_height);
     const float target_radius = mode_ == DensityMode::literal
                                     ? std::clamp(placement.source_pixel_scale * 0.43F, 0.75F, 3.0F)
@@ -417,23 +421,43 @@ std::vector<DrawParticle> WordmarkScene::draw_data(float viewport_width,
         const float target_x = placement.left + target.image.normalized_x * placement.width;
         const float target_y = placement.top + target.image.normalized_y * placement.height;
 
+        const bool fully_settled = elapsed >= assembly_seconds;
+        const float x = fully_settled
+                            ? target_x
+                            : static_cast<float>(start_x + (target_x - start_x) * progress +
+                                                 arc.x * arc_scale * arc_strength);
+        const float y = fully_settled
+                            ? target_y
+                            : static_cast<float>(start_y + (target_y - start_y) * progress +
+                                                 arc.y * arc_scale * arc_strength);
+
         result.push_back(DrawParticle{
-            static_cast<float>(start_x + (target_x - start_x) * progress +
-                               arc.x * arc_scale * arc_strength),
-            static_cast<float>(start_y + (target_y - start_y) * progress +
-                               arc.y * arc_scale * arc_strength),
-            static_cast<float>(0.65F + (target_radius - 0.65F) * progress),
+            x,
+            y,
+            static_cast<float>((0.65F + (target_radius - 0.65F) * progress) * contour_scale),
             DrawColor{
                 target.image.color.red,
                 target.image.color.green,
                 target.image.color.blue,
-                scaled_alpha(target.image.color.alpha, 0.15 + 0.85 * fade),
+                scaled_alpha(target.image.color.alpha,
+                             (0.15 + 0.85 * fade) * particle_visibility),
             },
             target.image.cyan_region,
         });
     }
 
     return result;
+}
+
+double WordmarkScene::clean_composite_opacity() const noexcept
+{
+    return smoothstep(
+        (elapsed_seconds() - clean_reveal_start_seconds) / clean_reveal_seconds);
+}
+
+double WordmarkScene::particle_opacity() const noexcept
+{
+    return 1.0 - clean_composite_opacity();
 }
 
 bool WordmarkScene::assembled() const noexcept

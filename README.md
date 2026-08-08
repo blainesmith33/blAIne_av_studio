@@ -42,5 +42,5 @@ target is implemented by this documentation phase. No third-party dependency or 
 - [Particle-core foundation](docs/particle-core.md) — a CPU-only deterministic particle simulation
   boundary, currently proposed on its governed implementation branch for owner review.
 - [Website-derived `blAIne` / `Home Platform` artwork revision](docs/wordmark-particle-proof.md) —
-  literal and adaptive deterministic particle modes derived from the original local website
-  treatment and resolved typography.
+  literal and adaptive deterministic particle assembly derived from the original local website,
+  with an exact source-composite convergence for smooth settled contours.
