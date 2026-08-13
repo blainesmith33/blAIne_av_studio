@@ -3,6 +3,12 @@
   "collection": "all distinct runnable governed wordmark revisions through edge quality",
   "deterministic": true,
   "preferred_export": "05-edge-cleaned-preferred-wordmark.mp4",
+  "preferred_correction": {
+    "filename": "06-edge-cleaned-luminance-corrected-preferred-wordmark.mp4",
+    "local_output_root": "exports/wordmark-preferred/2026-08-13",
+    "tracked_manifest": "docs/wordmark-preferred-export-manifest.json",
+    "relationship": "additive luminance-continuity correction; historical exports remain unchanged"
+  },
   "excluded_revisions": [
     {
       "commit": "6c6398ae69b0675cd322efda79a5f05619f29553",

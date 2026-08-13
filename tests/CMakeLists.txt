@@ -56,3 +56,8 @@ add_test(
     NAME wordmark-export-inventory
     COMMAND bash ${PROJECT_SOURCE_DIR}/tools/wordmark-export/export-wordmark-history.sh --check
 )
+
+add_test(
+    NAME wordmark-preferred-export
+    COMMAND bash ${PROJECT_SOURCE_DIR}/tools/wordmark-export/export-wordmark-preferred.sh --check
+)

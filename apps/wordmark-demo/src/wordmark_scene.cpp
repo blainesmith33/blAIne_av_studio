@@ -400,10 +400,8 @@ std::vector<DrawParticle> WordmarkScene::draw_data(float viewport_width,
     const Placement placement = aspect_fit(source_width_, source_height_, viewport_width, viewport_height);
     const double elapsed = elapsed_seconds();
     const double progress = smoothstep(elapsed / assembly_seconds);
-    const double fade = smoothstep(elapsed / fade_seconds);
     const double arc_strength = std::sin(pi * progress);
     const double particle_visibility = particle_opacity();
-    const double contour_scale = 1.0 - 0.35 * clean_composite_opacity();
     const float arc_scale = std::min(viewport_width, viewport_height);
     const float target_radius = mode_ == DensityMode::literal
                                     ? std::clamp(placement.source_pixel_scale * 0.43F, 0.75F, 3.0F)
@@ -434,13 +432,12 @@ std::vector<DrawParticle> WordmarkScene::draw_data(float viewport_width,
         result.push_back(DrawParticle{
             x,
             y,
-            static_cast<float>((0.65F + (target_radius - 0.65F) * progress) * contour_scale),
+            target_radius,
             DrawColor{
                 target.image.color.red,
                 target.image.color.green,
                 target.image.color.blue,
-                scaled_alpha(target.image.color.alpha,
-                             (0.15 + 0.85 * fade) * particle_visibility),
+                scaled_alpha(target.image.color.alpha, particle_visibility),
             },
             target.image.cyan_region,
         });
@@ -457,7 +454,8 @@ double WordmarkScene::clean_composite_opacity() const noexcept
 
 double WordmarkScene::particle_opacity() const noexcept
 {
-    return 1.0 - clean_composite_opacity();
+    const double intro = 0.15 + 0.85 * smoothstep(elapsed_seconds() / fade_seconds);
+    return intro * (1.0 - clean_composite_opacity());
 }
 
 bool WordmarkScene::assembled() const noexcept

@@ -49,3 +49,8 @@ checks. The manifest records source-art, raw-frame, MP4, representative-frame, a
 SHA-256 values.
 
 Generated builds, raw frames, MP4s, and local export metadata are deliberately excluded from Git.
+
+The five historical files remain immutable. The additive
+[luminance-corrected preferred export](wordmark-preferred-export.md) supersedes file 05 only as the
+future splash-screen master candidate; it does not rename, overwrite, delete, or regenerate the
+historical collection.

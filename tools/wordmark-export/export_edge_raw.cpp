@@ -17,6 +17,30 @@ namespace
 constexpr int width = 1920;
 constexpr int height = 1080;
 constexpr int circle_texture_size = 32;
+constexpr std::size_t preferred_frame_count = 450;
+constexpr std::size_t preferred_fps = 60;
+constexpr std::size_t preferred_hold_last_frame = 419;
+constexpr std::size_t preferred_fade_last_frame = 449;
+
+void apply_preferred_fade(SDL_Renderer* renderer, std::size_t frame)
+{
+    if (frame <= preferred_hold_last_frame)
+    {
+        return;
+    }
+
+    const double fade_progress =
+        static_cast<double>(frame - preferred_hold_last_frame) /
+        static_cast<double>(preferred_fade_last_frame - preferred_hold_last_frame);
+    const auto black_alpha = static_cast<std::uint8_t>(
+        std::lround(fade_progress * 255.0));
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, black_alpha);
+    if (SDL_RenderFillRect(renderer, nullptr) != 0)
+    {
+        throw std::runtime_error{std::string{"preferred fade rendering failed: "} +
+                                 SDL_GetError()};
+    }
+}
 
 class CircleBatch
 {
@@ -181,9 +205,10 @@ int main(int argc, char** argv)
 {
     try
     {
-        if (argc != 6)
+        if (argc != 6 && argc != 7)
         {
-            throw std::invalid_argument{"usage: export_edge_raw PNG RAW FRAME_COUNT FPS MODE"};
+            throw std::invalid_argument{
+                "usage: export_edge_raw PNG RAW FRAME_COUNT FPS MODE [preferred]"};
         }
         const std::size_t frame_count =
             blaine::exporter::parse_positive_size(argv[3], "frame count");
@@ -194,6 +219,17 @@ int main(int argc, char** argv)
         if (mode_text != "literal" && mode_text != "adaptive")
         {
             throw std::invalid_argument{"mode must be literal or adaptive"};
+        }
+        const bool preferred_timeline = argc == 7 && std::string_view{argv[6]} == "preferred";
+        if (argc == 7 && !preferred_timeline)
+        {
+            throw std::invalid_argument{"optional timeline must be preferred"};
+        }
+        if (preferred_timeline &&
+            (frame_count != preferred_frame_count || fps != preferred_fps))
+        {
+            throw std::invalid_argument{
+                "preferred timeline requires exactly 450 frames at 60 fps"};
         }
 
         const auto image = blaine::demo::SourceImage::load_png(argv[1]);
@@ -220,6 +256,10 @@ int main(int argc, char** argv)
             batch.draw(particles, true);
             batch.draw(particles, false);
             composite.draw(scene);
+            if (preferred_timeline)
+            {
+                apply_preferred_fade(canvas.renderer(), frame);
+            }
             canvas.write_frame(output);
         }
         std::cerr << "exported edge frames=" << frame_count

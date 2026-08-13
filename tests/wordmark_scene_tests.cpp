@@ -192,24 +192,49 @@ void settlement_progresses_without_pop_and_holds_exactly()
 
     require_close(scene.clean_composite_opacity(), 0.0,
                   "clean composite was visible at restart");
-    require_close(scene.particle_opacity(), 1.0,
-                  "particles were not fully visible at restart");
+    require_close(scene.particle_opacity(), 0.15,
+                  "particles did not start at the authored low opacity");
 
-    scene.update(3.15);
+    const float initial_radius = scene.draw_data(1920.0F, 1080.0F).front().radius;
+    double prior_intro_opacity = scene.particle_opacity();
+    for (int frame = 1; frame <= 39; ++frame)
+    {
+        scene.update(1.0 / 60.0);
+        require(scene.particle_opacity() >= prior_intro_opacity,
+                "particle intro opacity did not progress continuously");
+        require(scene.particle_opacity() - prior_intro_opacity < 0.04,
+                "particle intro opacity changed discontinuously");
+        require_close(scene.draw_data(1920.0F, 1080.0F).front().radius,
+                      initial_radius,
+                      "shared particle radius changed during formation");
+        prior_intro_opacity = scene.particle_opacity();
+    }
+
+    scene.update(3.15 - scene.elapsed_seconds());
     require_close(scene.clean_composite_opacity(), 0.0,
                   "clean composite started before final convergence");
 
     double prior_composite = scene.clean_composite_opacity();
-    for (int step = 0; step < 4; ++step)
+    double prior_particle_opacity = scene.particle_opacity();
+    for (int frame = 1; frame <= 51; ++frame)
     {
-        scene.update(0.2125);
+        scene.update(1.0 / 60.0);
         require(scene.clean_composite_opacity() > prior_composite,
                 "clean composite opacity did not progress continuously");
-        require_close(scene.clean_composite_opacity() + scene.particle_opacity(), 1.0,
-                      "particle and clean-composite opacity did not crossfade exactly");
+        require(scene.particle_opacity() < prior_particle_opacity,
+                "particle opacity did not recede continuously");
+        require(scene.clean_composite_opacity() - prior_composite < 0.04,
+                "clean composite opacity changed discontinuously");
+        require(prior_particle_opacity - scene.particle_opacity() < 0.04,
+                "particle opacity changed discontinuously");
+        require_close(scene.particle_opacity(), 1.0 - scene.clean_composite_opacity(),
+                      "settlement layer opacities were not complementary");
+        require_close(scene.draw_data(1920.0F, 1080.0F).front().radius,
+                      initial_radius,
+                      "shared particle radius changed during settlement");
         prior_composite = scene.clean_composite_opacity();
+        prior_particle_opacity = scene.particle_opacity();
     }
-
     scene.update(0.001);
 
     require(scene.assembled(), "scene did not settle at four seconds");
@@ -245,8 +270,8 @@ void settlement_progresses_without_pop_and_holds_exactly()
     scene.restart();
     require_close(scene.clean_composite_opacity(), 0.0,
                   "restart did not hide clean composite");
-    require_close(scene.particle_opacity(), 1.0,
-                  "restart did not restore particle visibility");
+    require_close(scene.particle_opacity(), 0.15,
+                  "restart did not restore authored initial particle opacity");
 }
 
 void assembled_draw_data_preserves_colors_and_bounds()

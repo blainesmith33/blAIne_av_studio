@@ -46,3 +46,6 @@ target is implemented by this documentation phase. No third-party dependency or 
   with an exact source-composite convergence for smooth settled contours.
 - [Governed wordmark history export](docs/wordmark-history-export.md) — reproducible offline
   1920×1080 H.264 exports of every preserved runnable wordmark revision.
+- [Luminance-corrected preferred wordmark export](docs/wordmark-preferred-export.md) — the
+  deterministic 7.5-second preferred master candidate with continuous formation, a three-second
+  settled hold, and a validated fade to black.
