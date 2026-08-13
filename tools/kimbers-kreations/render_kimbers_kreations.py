@@ -345,3 +345,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# Artifact branch trigger.
