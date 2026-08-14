@@ -4,7 +4,33 @@
 **Repository:** `blainesmith33/blAIne_av_studio`  
 **Authoritative branch:** `agent/kimbers-kreations-visual-development`  
 **Working directory in repository:** `design/kimbers-kreations/`  
-**Status:** Visual development only. Animation implementation has not started.
+**Status:** Visual-development direction and continuity handoff complete. Animation implementation has not started. Governed integration of this branch into `main` is the current repository operation.
+
+## Session-close record — 2026-08-14
+
+Completed in this design phase:
+
+- Preserved six exploratory cloud/lettering concepts in Git.
+- Approved the thin black-letter **White Cloud Version**.
+- Approved the thin ice-blue charged-letter **Lightning Version** as the authoritative finished visual target for the primary sequence.
+- Preserved the thick-letter and reversed-color alternatives without promoting them to approved status.
+- Locked the production-quality, deterministic generator direction: native high-resolution typography, fine particles, procedural/high-resolution clouds, controlled lightning, live playback, and fixed-step export.
+- Defined the chronological eight-frame storyboard and the required technical guide assets.
+- Defined the 1920×1080 Sony-TV wallpaper target, conservative overscan-safe layout, 30 FPS H.264 loop, and production/export quality gates.
+- Confirmed that no Kimberly animation code, keyframe implementation, or production MP4 has been started.
+
+Conversation-archive status:
+
+- A complete raw ChatGPT transcript could not be exported because the web interface copied only a rendered fragment.
+- The recovered local fragment measured 4,850 bytes, 670 words, and 148 lines and is not a complete or authoritative transcript.
+- A local untracked file may exist at `design/kimbers-kreations/archive/visual-development-chat-2026-08-14.md` in Kimberly's checkout. Preserve it, do not stage it as a complete transcript, and do not let it block the governed merge.
+- This handoff, the decision record, storyboard, manifest, approved assets, and Git history are the authoritative continuity package.
+
+Current repository transition:
+
+- This branch was verified ahead of `main` and not behind before this closeout update.
+- GACP is the governing channel for integrating the branch into `main`.
+- The next chat must retrieve the durable Codex result from GACP and verify that `main` contains the approved Kimberly commits before beginning new work.
 
 ## Mandatory start procedure for the next chat
 
@@ -13,11 +39,13 @@
 3. Inspect both approved images at native resolution:
    - `approved/lightning-version.png`
    - `approved/white-cloud-version.png`
-4. Read `archive/CHAT-TRANSCRIPT-RECOVERED-2026-08-14.md` only when exact conversational context, rationale, or estimates are needed.
-5. Do **not** reopen decisions already marked locked.
-6. Begin by creating only Storyboard Frame 1, the opening cloud field, unless Blaine explicitly changes the task.
-7. Do not begin animation implementation, renderer refactoring, or MP4 production during the storyboard phase.
-8. Preserve meaningful iterations in Git and never merge this branch into `main` without Blaine's explicit direction.
+4. Do not rely on a raw transcript for project state. Any local recovered transcript fragment is supplemental, incomplete, and non-authoritative.
+5. Retrieve and read the GACP Codex result for the governed integration of this visual-development branch into `main`.
+6. Verify that target `main` and `origin/main` contain the approved Kimberly visual-development commits before creating new work.
+7. Do **not** reopen decisions already marked locked.
+8. Begin by creating only Storyboard Frame 1, the opening cloud field, unless Blaine explicitly changes the task.
+9. Do not begin animation implementation, renderer refactoring, or MP4 production during the storyboard phase.
+10. Create the next governed working branch from synchronized `main`; preserve meaningful iterations in Git and do not merge later work without the applicable owner authorization.
 
 ## Project objective
 
@@ -285,8 +313,9 @@ Resolve these through approved images or explicit written decisions before hard-
 
 ## Repository discipline
 
-- Work only on `agent/kimbers-kreations-visual-development` for this visual-development phase.
-- Keep `main` untouched unless Blaine explicitly requests a merge.
+- Treat `agent/kimbers-kreations-visual-development` as the completed source branch for this visual-development phase.
+- Blaine explicitly requested governed integration of the completed source branch into `main` on 2026-08-14; execution and evidence must follow the separate GACP Codex handoff.
+- After a verified successful integration, create the next storyboard working branch from synchronized `main` rather than adding new work to the completed source branch.
 - Never overwrite approved assets.
 - New keyframes should use stable numeric names and have manifest entries with dimensions, SHA-256, status, and approval date.
 - Record approvals immediately in `DECISIONS.md`, `STORYBOARD.md`, and the manifest as appropriate.
