@@ -4,7 +4,7 @@ Status: Frame 1 approved. Frames 2–8 remain uncreated and unapproved.
 
 ## Frame 1 — Opening Cloud Field
 
-- Authoritative source image: [storyboard/01-opening-cloud-field-approved.png](storyboard/01-opening-cloud-field-approved.png)
+- Approved visual baseline: [storyboard/01-opening-cloud-field-approved.png](storyboard/01-opening-cloud-field-approved.png)
 - Status: **approved**
 - Approved by: Blaine
 - Approval date: 2026-08-14
@@ -15,7 +15,8 @@ Status: Frame 1 approved. Frames 2–8 remain uncreated and unapproved.
 - Continuity: this is a deliberately different opening formation, not the approved final cloud arrangement with lettering removed
 - Overscan: essential future wordmark space is protected within the conservative 7–10% Sony-TV safe margin
 - Intended start/end time: unresolved
-- Revision note: the second, full-frame image presented on 2026-08-14 is the approved authority
+- Revision note: the second, full-frame image presented on 2026-08-14 is the approved visual baseline
+- Implementation scope: this frame is not a pixel-exact render target. The complete procedural particle generator may refine the frozen cloud shapes and details so the animation moves naturally, while preserving the baseline's visual intent, continuity role, central corridor, dimensionality, and overscan constraints
 
 ### Preserved Frame 1 alternate
 
@@ -24,7 +25,7 @@ Status: Frame 1 approved. Frames 2–8 remain uncreated and unapproved.
 - Dimensions: 720 × 405
 - SHA-256: `aa8b52210edb8519150bf3191a9ed64bdecb1d9995b85261d960ede04138fa4b`
 - Reason preserved: retains the first presented rendering for visual-development traceability
-- Authority rule: this file must not be substituted for the approved full-frame image
+- Authority rule: this file must not be substituted for the approved full-frame visual baseline
 
 ## Remaining chronological gates
 

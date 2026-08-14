@@ -122,10 +122,16 @@
           "status": "preserved-alternate-not-approved",
           "sha256": "aa8b52210edb8519150bf3191a9ed64bdecb1d9995b85261d960ede04138fa4b",
           "dimensions": "720x405",
-          "authority_note": "Preserved for traceability and must not be substituted for the approved full-frame image."
+          "authority_note": "Preserved for traceability and must not be substituted for the approved full-frame visual baseline."
         }
       ],
-      "next_gate": "frame-02-preliminary-cloud-arc"
+      "next_gate": "frame-02-preliminary-cloud-arc",
+      "approval_scope": "Visual baseline for the complete procedural particle generator, not a pixel-exact frame requirement.",
+      "implementation_freedom": [
+        "Codex may refine cloud geometry and fine detail",
+        "Codex may improve depth, particles, lighting, and transitional motion",
+        "The generated state must remain recognizably faithful to the approved visual intent, composition role, continuity, and Sony-TV safety constraints"
+      ]
     }
   ]
 }

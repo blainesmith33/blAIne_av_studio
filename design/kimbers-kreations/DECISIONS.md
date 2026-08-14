@@ -41,7 +41,7 @@ Approved by Blaine on 2026-08-14.
 
 Locked characteristics:
 
-- The second, full-frame 1672 × 941 image is the approved Frame 1 authority.
+- The second, full-frame 1672 × 941 image is the approved Frame 1 visual baseline.
 - The first 720 × 405 image is preserved as an alternate and is not approved.
 - No lettering.
 - No primary writing lightning.
@@ -49,6 +49,7 @@ Locked characteristics:
 - The initial cloud arrangement is visibly different from the final Lightning Version, while its inward curls provide a plausible motion path into that final composition.
 - Essential future wordmark content remains protected within the conservative Sony-TV overscan-safe region.
 - Frame 2 has not been created or approved.
+- Frame approval does not require a pixel-exact match in the completed generator. Codex may refine cloud geometry, depth, particles, lighting, and transitional motion when implementing the full sequence, provided the approved visual intent, functional composition, continuity, and safety constraints remain recognizable.
 
 ## Shared implementation requirement
 

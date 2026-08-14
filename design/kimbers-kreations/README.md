@@ -10,11 +10,12 @@ Two visual directions and Storyboard Frame 1 are approved. Animation implementat
 
 - [Authoritative approved image](storyboard/01-opening-cloud-field-approved.png)
 - [Preserved alternate](storyboard/01-opening-cloud-field-alternate.png)
-- The second, full-frame 1672 × 941 image is the approved Frame 1 authority.
+- The second, full-frame 1672 × 941 image is the approved Frame 1 visual baseline.
 - The first 720 × 405 image remains preserved for comparison but is not approved.
 - No lettering and no primary writing lightning.
 - Dimensional cloud banks and inward curl establish a distinct opening formation that can morph naturally toward the approved Lightning Version.
 - The open center protects the future one-line wordmark corridor and conservative Sony-TV overscan-safe region.
+- Approval governs visual intent, composition role, continuity, and constraints; it does not require the procedural renderer to reproduce these exact pixels or an exact frozen cloud arrangement.
 
 ## Approved White Cloud Version
 
