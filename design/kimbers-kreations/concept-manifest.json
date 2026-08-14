@@ -51,7 +51,7 @@
       "path": "concepts/01-bright-clouds-black-thick.png",
       "status": "exploratory-alternative",
       "description": "Bright swirling clouds with thicker black cursive lettering.",
-      "sha256": "fdfa7018acde855a46d48050de9fb736b5613dab74c143191d45b2db7ac51637",
+      "sha256": "e2559e61443920393c39e1058eff86e00a245fc6fe1b49add0a08bfd6d4b8997",
       "dimensions": "1672x941"
     },
     {
@@ -60,7 +60,7 @@
       "status": "approved",
       "approved_as": "White Cloud Version",
       "description": "Bright swirling clouds with thinner black cursive lettering.",
-      "sha256": "3bf6d3a4e3c902c8e01ff0c436ce0208b1dada1d8306281fce393bd0a0b47a25",
+      "sha256": "93af84943b502bd3e84334bb006b9b928c5cca81cae8bcc8dedcb9f403d53444",
       "dimensions": "1672x941"
     },
     {
@@ -68,7 +68,7 @@
       "path": "concepts/03-bright-clouds-blue-fill-purple-outline.png",
       "status": "exploratory-alternative",
       "description": "Bright swirling clouds with royal-blue fill and royal-purple outline.",
-      "sha256": "4c8dba8d24e3c93b15678403166e3f5b5062e14a7400774be911ef756ffb629f",
+      "sha256": "b085e4197140e1fd47edafbc7910408f8e735aeca6debf07969197d828065d5c",
       "dimensions": "1672x941"
     },
     {
@@ -76,7 +76,7 @@
       "path": "concepts/04-bright-clouds-purple-fill-blue-outline.png",
       "status": "exploratory-alternative",
       "description": "Bright swirling clouds with royal-purple fill and royal-blue outline.",
-      "sha256": "35b7c422cc8ea2e1ee12e7a83e5e286e67c59124ba288cf07f959ff698f6aa4b",
+      "sha256": "83fbb2e1a7b895593389cdda2f9c4649d69194db435954b80fd6296f672587db",
       "dimensions": "1672x941"
     },
     {
@@ -85,7 +85,7 @@
       "status": "approved",
       "approved_as": "Lightning Version",
       "description": "Thin ice-blue charged lettering with royal-blue and royal-purple arcs illuminating clouds.",
-      "sha256": "8571c3a3f44ea040fb284d719a168a8fcb3169f201ad9d188446754e0c047c3a",
+      "sha256": "8d6083443a9b1ab48aaaa5d7088096130ed2d403ea5b872b05ad9c7e405c21a1",
       "dimensions": "1672x941"
     },
     {
@@ -93,7 +93,7 @@
       "path": "concepts/06-lightning-thick-ice-blue.png",
       "status": "exploratory-alternative",
       "description": "Thicker ice-blue charged lettering with the same blue-purple lightning treatment.",
-      "sha256": "f8032f1707a26fe86e83cc2095e128d8624cba7afbdeaec3b89e4e8e3b167843",
+      "sha256": "ae02117d308afeff20ef9467ae560b142d3534111ec8a2c0df09db2ccc6201cb",
       "dimensions": "1672x941"
     }
   ]
