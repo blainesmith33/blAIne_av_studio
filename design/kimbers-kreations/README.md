@@ -4,9 +4,7 @@ This directory is the visual source of truth for the proposed Kimbers Kreations 
 
 ## Current status
 
-**The White Cloud Version is approved as a visual direction. Animation implementation has not started.**
-
-The approved direction uses bright, fluffy white clouds, no lightning, and the thinner black cursive treatment shown in Option 02.
+Two visual directions are approved. Animation implementation has not started.
 
 ## Approved White Cloud Version
 
@@ -16,9 +14,19 @@ The approved direction uses bright, fluffy white clouds, no lightning, and the t
 - Swirling cloud movement around the wordmark
 - No lightning
 - Thinner black cursive treatment
-- Exact displayed words: `Kimbers Kreations`
 
-Approval applies to this visual treatment. The final implementation must still use Kimberly's exact Allure font file and convert it to a particle-compatible stroke thickness.
+## Approved Lightning Version
+
+- [Authoritative approved image](approved/lightning-version.png)
+- Source option: [Option 05](concepts/05-lightning-thin-ice-blue.png)
+- Thinner, light ice-blue cursive lettering
+- Subtly electrically charged letter strokes
+- Royal-blue and royal-purple lightning arcs
+- Scattered longer arcs reaching into the surrounding clouds
+- Restrained blue-purple illumination within the clouds
+- Cooler, deeper atmosphere for electrical contrast
+
+Approval applies to these visual treatments. Final implementation must use Kimberly's exact Allure font file and convert it to a reliable particle-compatible stroke thickness while preserving the approved appearance.
 
 ## Locked inputs
 
@@ -26,7 +34,7 @@ Approval applies to this visual treatment. The final implementation must still u
 - Cursive typeface selected by Kimberly: **Allure**
 - Exact Allure font file/version: not yet committed
 - Existing technical foundation: blAIne AV Studio deterministic particle renderer
-- Candidate brand colors for other versions: royal blue and royal purple
+- Brand colors: royal blue and royal purple
 
 ## Preserved concept options
 
@@ -34,9 +42,11 @@ Approval applies to this visual treatment. The final implementation must still u
 2. [Bright clouds, thinner black lettering — approved White Cloud Version](concepts/02-bright-clouds-black-thin.png)
 3. [Royal-blue fill with royal-purple outline](concepts/03-bright-clouds-blue-fill-purple-outline.png)
 4. [Royal-purple fill with royal-blue outline](concepts/04-bright-clouds-purple-fill-blue-outline.png)
+5. [Ice-blue thin lettering with blue-purple lightning — approved Lightning Version](concepts/05-lightning-thin-ice-blue.png)
+6. [Ice-blue thick lettering with blue-purple lightning](concepts/06-lightning-thick-ice-blue.png)
 
 See [DECISIONS.md](DECISIONS.md) for accepted and unresolved choices, [STORYBOARD.md](STORYBOARD.md) for the planned keyframe structure, and [concept-manifest.json](concept-manifest.json) for exact asset hashes.
 
 ## Governance rule
 
-The approved White Cloud Version is authoritative for that named version. Other concepts remain preserved as exploratory alternatives unless Kimberly explicitly approves or rejects them.
+Each named approved version is authoritative only within its stated approval scope. Other concepts remain preserved as exploratory alternatives unless Kimberly explicitly approves or rejects them.

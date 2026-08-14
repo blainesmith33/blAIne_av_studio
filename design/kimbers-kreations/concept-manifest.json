@@ -2,13 +2,13 @@
   "project": "Kimbers Kreations cloud calligraphy visual development",
   "updated": "2026-08-13",
   "branch": "agent/kimbers-kreations-visual-development",
-  "status": "white-cloud-version-approved",
-  "approval_rule": "The named approved version is authoritative only within its stated approval scope.",
+  "status": "two-visual-directions-approved",
+  "approval_rule": "Each named approved version is authoritative only within its stated approval scope.",
   "locked": {
     "text": "Kimbers Kreations",
     "cursive_font_name": "Allure",
     "exact_font_file_committed": false,
-    "candidate_colors": {
+    "colors": {
       "royal_blue": "#4169E1",
       "royal_purple": "#7851A9"
     }
@@ -27,6 +27,22 @@
         "thinner black cursive treatment"
       ],
       "implementation_note": "Use the exact Allure font file and preserve the approved thin appearance while making it particle-compatible."
+    },
+    {
+      "name": "Lightning Version",
+      "source_option": "option-05",
+      "authoritative_path": "approved/lightning-version.png",
+      "approval_status": "approved",
+      "approved_on": "2026-08-13",
+      "characteristics": [
+        "thin light ice-blue cursive lettering",
+        "subtly charged letter strokes",
+        "royal-blue and royal-purple lightning arcs",
+        "scattered longer arcs reaching into clouds",
+        "restrained blue-purple cloud illumination",
+        "cooler deeper atmosphere"
+      ],
+      "implementation_note": "Preserve the thin Allure appearance; the thick-letter Lightning option is not approved."
     }
   ],
   "assets": [
@@ -61,6 +77,23 @@
       "status": "exploratory-alternative",
       "description": "Bright swirling clouds with royal-purple fill and royal-blue outline.",
       "sha256": "35b7c422cc8ea2e1ee12e7a83e5e286e67c59124ba288cf07f959ff698f6aa4b",
+      "dimensions": "1672x941"
+    },
+    {
+      "id": "option-05",
+      "path": "concepts/05-lightning-thin-ice-blue.png",
+      "status": "approved",
+      "approved_as": "Lightning Version",
+      "description": "Thin ice-blue charged lettering with royal-blue and royal-purple arcs illuminating clouds.",
+      "sha256": "8571c3a3f44ea040fb284d719a168a8fcb3169f201ad9d188446754e0c047c3a",
+      "dimensions": "1672x941"
+    },
+    {
+      "id": "option-06",
+      "path": "concepts/06-lightning-thick-ice-blue.png",
+      "status": "exploratory-alternative",
+      "description": "Thicker ice-blue charged lettering with the same blue-purple lightning treatment.",
+      "sha256": "f8032f1707a26fe86e83cc2095e128d8624cba7afbdeaec3b89e4e8e3b167843",
       "dimensions": "1672x941"
     }
   ]

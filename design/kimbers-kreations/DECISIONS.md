@@ -4,8 +4,6 @@ Updated: 2026-08-13
 
 ## Approved: White Cloud Version
 
-Kimberly approved Option 02 as the visual direction named **White Cloud Version**.
-
 Authoritative image: [approved/white-cloud-version.png](approved/white-cloud-version.png)
 
 Locked characteristics:
@@ -16,23 +14,43 @@ Locked characteristics:
 - Swirling cloud treatment around the lettering
 - No lightning
 - Thinner black cursive treatment
-- The exact Allure font will be converted to a particle-compatible version that preserves this thinner appearance.
-- Visual checkpoints will remain preserved in Git.
+
+## Approved: Lightning Version
+
+Authoritative image: [approved/lightning-version.png](approved/lightning-version.png)
+
+Locked characteristics:
+
+- Exact displayed words: **Kimbers Kreations**
+- Same thinner cursive treatment selected for the White Cloud Version
+- Very light, almost ice-blue lettering
+- Letter strokes appear slightly electrically charged
+- Royal-blue and royal-purple lightning arcs
+- Scattered longer branching arcs reach into the surrounding clouds
+- Those longer arcs lightly illuminate nearby cloud interiors
+- Cooler and slightly deeper atmosphere provides electrical contrast
+- The thick-letter Lightning Version remains preserved but is not approved.
+
+## Shared implementation requirement
+
+The exact Allure font will be converted to a particle-compatible version that preserves the approved thin appearance. Approved visual checkpoints will remain preserved in Git.
 
 ## Preserved exploratory alternatives
 
 - Option 01: thicker black lettering
 - Option 03: royal-blue fill with royal-purple outline
 - Option 04: royal-purple fill with royal-blue outline
+- Option 06: thicker ice-blue lettering with blue-purple lightning
 
-These alternatives remain available for comparison or future versions. They are not approved as the White Cloud Version.
+These alternatives remain available for comparison or future versions.
 
 ## Unresolved implementation details
 
 - Exact Allure font file and version
 - Measured stroke expansion needed for reliable particles
 - Exact cloud particle density and movement
-- How the cloud swirl spells or reveals each letter
+- How clouds spell or reveal each letter
+- Lightning emergence, branching, flicker, and decay timing
 - Writing order and speed
 - Particle settling behavior
 - Complete timeline and final hold duration
@@ -40,4 +58,4 @@ These alternatives remain available for comparison or future versions. They are 
 
 ## Next decision gate
 
-Lock the exact Allure source file and define the White Cloud Version's keyframes and motion before animation implementation.
+Commit the exact Allure source file, then define the approved versions' keyframes and motion before animation implementation.
