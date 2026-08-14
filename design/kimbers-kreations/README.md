@@ -4,7 +4,17 @@ This directory is the visual source of truth for the proposed Kimbers Kreations 
 
 ## Current status
 
-Two visual directions are approved. Animation implementation has not started.
+Two visual directions and Storyboard Frame 1 are approved. Animation implementation has not started.
+
+## Approved Storyboard Frame 1 — Opening Cloud Field
+
+- [Authoritative approved image](storyboard/01-opening-cloud-field-approved.png)
+- [Preserved alternate](storyboard/01-opening-cloud-field-alternate.png)
+- The second, full-frame 1672 × 941 image is the approved Frame 1 authority.
+- The first 720 × 405 image remains preserved for comparison but is not approved.
+- No lettering and no primary writing lightning.
+- Dimensional cloud banks and inward curl establish a distinct opening formation that can morph naturally toward the approved Lightning Version.
+- The open center protects the future one-line wordmark corridor and conservative Sony-TV overscan-safe region.
 
 ## Approved White Cloud Version
 

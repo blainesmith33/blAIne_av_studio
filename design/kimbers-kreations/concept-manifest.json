@@ -1,8 +1,8 @@
 {
   "project": "Kimbers Kreations cloud calligraphy visual development",
   "updated": "2026-08-14",
-  "branch": "agent/kimbers-kreations-visual-development",
-  "status": "two-visual-directions-approved",
+  "branch": "agent/kimbers-kreations-storyboard-frame-1-20260814",
+  "status": "storyboard-frame-01-approved",
   "approval_rule": "Each named approved version is authoritative only within its stated approval scope.",
   "locked": {
     "text": "Kimbers Kreations",
@@ -95,6 +95,37 @@
       "description": "Thicker ice-blue charged lettering with the same blue-purple lightning treatment.",
       "sha256": "ae02117d308afeff20ef9467ae560b142d3534111ec8a2c0df09db2ccc6201cb",
       "dimensions": "1672x941"
+    }
+  ],
+  "storyboard_frames": [
+    {
+      "id": "frame-01",
+      "name": "Opening Cloud Field",
+      "status": "approved",
+      "approved_on": "2026-08-14",
+      "approved_by": "Blaine",
+      "authoritative_path": "storyboard/01-opening-cloud-field-approved.png",
+      "sha256": "228077d9d7044ae9abce8839a76c34e7aecbc2377faf3f77c2df107a47b6bb17",
+      "dimensions": "1672x941",
+      "characteristics": [
+        "no lettering",
+        "no primary writing lightning",
+        "dimensional perimeter cloud banks",
+        "clear central wordmark corridor",
+        "inward cloud curls that can morph toward the approved Lightning Version",
+        "essential future content protected within the conservative Sony-TV overscan-safe region"
+      ],
+      "continuity_note": "A deliberately different opening formation that plausibly evolves into the approved final Lightning Version; not the final arrangement with lettering removed.",
+      "preserved_alternates": [
+        {
+          "path": "storyboard/01-opening-cloud-field-alternate.png",
+          "status": "preserved-alternate-not-approved",
+          "sha256": "aa8b52210edb8519150bf3191a9ed64bdecb1d9995b85261d960ede04138fa4b",
+          "dimensions": "720x405",
+          "authority_note": "Preserved for traceability and must not be substituted for the approved full-frame image."
+        }
+      ],
+      "next_gate": "frame-02-preliminary-cloud-arc"
     }
   ]
 }

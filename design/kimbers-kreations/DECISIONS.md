@@ -31,6 +31,25 @@ Locked characteristics:
 - Cooler and slightly deeper atmosphere provides electrical contrast
 - The thick-letter Lightning Version remains preserved but is not approved.
 
+## Approved: Storyboard Frame 1 — Opening Cloud Field
+
+Authoritative image: [storyboard/01-opening-cloud-field-approved.png](storyboard/01-opening-cloud-field-approved.png)
+
+Preserved alternate: [storyboard/01-opening-cloud-field-alternate.png](storyboard/01-opening-cloud-field-alternate.png)
+
+Approved by Blaine on 2026-08-14.
+
+Locked characteristics:
+
+- The second, full-frame 1672 × 941 image is the approved Frame 1 authority.
+- The first 720 × 405 image is preserved as an alternate and is not approved.
+- No lettering.
+- No primary writing lightning.
+- Dimensional cloud banks frame a clear central corridor.
+- The initial cloud arrangement is visibly different from the final Lightning Version, while its inward curls provide a plausible motion path into that final composition.
+- Essential future wordmark content remains protected within the conservative Sony-TV overscan-safe region.
+- Frame 2 has not been created or approved.
+
 ## Shared implementation requirement
 
 The exact Allure font will be converted to a particle-compatible version that preserves the approved thin appearance. Approved visual checkpoints will remain preserved in Git.
