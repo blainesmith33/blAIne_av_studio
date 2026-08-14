@@ -48,8 +48,35 @@ Locked characteristics:
 - Dimensional cloud banks frame a clear central corridor.
 - The initial cloud arrangement is visibly different from the final Lightning Version, while its inward curls provide a plausible motion path into that final composition.
 - Essential future wordmark content remains protected within the conservative Sony-TV overscan-safe region.
-- Frame 2 has not been created or approved.
+- Frame 2 is now explicitly defined as cloud movement only, with no arcs or lettering; a separate authoritative Frame 2 image is not currently preserved or approved.
 - Frame approval does not require a pixel-exact match in the completed generator. Codex may refine cloud geometry, depth, particles, lighting, and transitional motion when implementing the full sequence, provided the approved visual intent, functional composition, continuity, and safety constraints remain recognizable.
+
+## Approved: Storyboard Frame 3 — Preliminary Cloud Arcs
+
+Authoritative image: [storyboard/03-preliminary-cloud-arcs-approved.png](storyboard/03-preliminary-cloud-arcs-approved.png)
+
+Approved by Blaine on 2026-08-14.
+
+Locked characteristics:
+
+- Dimensions: 1672 × 941.
+- SHA-256: `6990adf3ac57ab522db85a488248df2c3c021eb960ccba172f2eba08a54fcc2d`.
+- Frame 1 is the opening cloud field; Frame 2 is cloud movement only; Frame 3 introduces the preliminary arcs.
+- Clouds are visibly farther along in their transformation toward the approved Lightning Version.
+- A single preliminary arc bridges the cloud banks with royal-purple energy on the left and royal-blue energy on the right.
+- Both colors visibly and proportionally illuminate their nearby cloud volumes.
+- No lettering, wordmark fragments, or capital K appears yet.
+- The central wordmark corridor remains open and overscan safe.
+
+## Sequence clarification — 2026-08-14
+
+Blaine clarified the opening progression as:
+
+1. Frame 1 — clouds
+2. Frame 2 — cloud movement only
+3. Frame 3 — arcs
+
+The repository does not currently contain a separate approved arc-free Frame 2 image. Preserve that gap explicitly until the correct asset is created and approved; do not substitute either Frame 1 or Frame 3.
 
 ## Shared implementation requirement
 
@@ -78,4 +105,4 @@ These alternatives remain available for comparison or future versions.
 
 ## Next decision gate
 
-Commit the exact Allure source file, then define the approved versions' keyframes and motion before animation implementation.
+Create and approve the missing arc-free Frame 2 cloud-movement image, then confirm the numbering of the later writing, particle, settled-wordmark, and loop-return stages before continuing.

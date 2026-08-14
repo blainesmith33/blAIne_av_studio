@@ -4,7 +4,7 @@ This directory is the visual source of truth for the proposed Kimbers Kreations 
 
 ## Current status
 
-Two visual directions and Storyboard Frame 1 are approved. Animation implementation has not started.
+Two visual directions and Storyboard Frames 1 and 3 are approved. Frame 2 is defined as the cloud-movement-only bridge, but its separate image asset is not yet preserved or approved. Animation implementation has not started.
 
 ## Approved Storyboard Frame 1 — Opening Cloud Field
 
@@ -16,6 +16,24 @@ Two visual directions and Storyboard Frame 1 are approved. Animation implementat
 - Dimensional cloud banks and inward curl establish a distinct opening formation that can morph naturally toward the approved Lightning Version.
 - The open center protects the future one-line wordmark corridor and conservative Sony-TV overscan-safe region.
 - Approval governs visual intent, composition role, continuity, and constraints; it does not require the procedural renderer to reproduce these exact pixels or an exact frozen cloud arrangement.
+
+## Frame 2 — Cloud Movement Only
+
+- Sequence role confirmed by Blaine on 2026-08-14.
+- Clouds advance from the approved Frame 1 formation toward the final Lightning Version.
+- No electrical arcs and no lettering.
+- A separate authoritative Frame 2 image is not currently present in the repository and must not be invented or silently substituted.
+
+## Approved Storyboard Frame 3 — Preliminary Cloud Arcs
+
+- [Authoritative approved image](storyboard/03-preliminary-cloud-arcs-approved.png)
+- Approved by Blaine on 2026-08-14.
+- Dimensions: 1672 × 941.
+- SHA-256: `6990adf3ac57ab522db85a488248df2c3c021eb960ccba172f2eba08a54fcc2d`.
+- Cloud banks have advanced visibly beyond Frame 1 toward the final charged composition.
+- One preliminary royal-purple-to-royal-blue cloud-to-cloud arc activates the atmosphere without beginning the wordmark.
+- Purple illumination reveals the left cloud volume and balanced royal-blue illumination reveals the upper-right cloud volume.
+- The central one-line wordmark corridor remains open; there is no lettering or capital K yet.
 
 ## Approved White Cloud Version
 

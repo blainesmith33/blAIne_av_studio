@@ -1,6 +1,6 @@
 # Kimbers Kreations storyboard structure
 
-Status: Frame 1 approved. Frames 2–8 remain uncreated and unapproved.
+Status: Frames 1 and 3 approved. Frame 2 is defined as cloud movement only, but its separate image asset remains uncreated and unapproved.
 
 ## Frame 1 — Opening Cloud Field
 
@@ -27,17 +27,45 @@ Status: Frame 1 approved. Frames 2–8 remain uncreated and unapproved.
 - Reason preserved: retains the first presented rendering for visual-development traceability
 - Authority rule: this file must not be substituted for the approved full-frame visual baseline
 
-## Remaining chronological gates
+## Frame 2 — Cloud Movement Only
 
-2. Preliminary cloud arc
-3. Capital K begins
-4. Partially written calligraphy
-5. Completed electrical lettering
-6. Electricity-to-particle transition
-7. Final settled wordmark
-8. Loop-return frame
+- Status: **defined; separate image not yet created or approved**
+- Sequence role confirmed by: Blaine
+- Confirmation date: 2026-08-14
+- Composition: clouds move beyond Frame 1 toward the final Lightning Version while the central wordmark corridor remains open
+- Electrical activity: none
+- Lettering: none
+- Continuity: must sit visually between Frame 1 and approved Frame 3
+- Authority rule: do not substitute Frame 1 or Frame 3 for the missing Frame 2 asset
 
-Each remaining frame must be created and explicitly approved in order. Frame 2 must relate directly to the approved Frame 1 cloud masses and motion; do not advance beyond the currently authorized gate.
+## Frame 3 — Preliminary Cloud Arcs
+
+- Approved visual baseline: [storyboard/03-preliminary-cloud-arcs-approved.png](storyboard/03-preliminary-cloud-arcs-approved.png)
+- Status: **approved**
+- Approved by: Blaine
+- Approval date: 2026-08-14
+- Dimensions: 1672 × 941
+- SHA-256: `6990adf3ac57ab522db85a488248df2c3c021eb960ccba172f2eba08a54fcc2d`
+- Composition: advanced curling cloud banks frame an open central corridor
+- Cloud behavior: cloud movement has progressed toward the final Lightning Version beyond the cloud-only Frame 2 state
+- Electrical activity: one preliminary cloud-to-cloud arc transitions from royal purple on the left to royal blue on the right
+- Illumination: purple visibly reveals the left cloud volume and balanced blue illumination reveals the upper-right cloud volume
+- Lettering: none; the capital K has not begun
+- Continuity: introduces charged atmosphere after the cloud-only movement stage and before electrical calligraphy begins
+- Overscan: essential future wordmark space remains inside the conservative 7–10% Sony-TV safe margin
+
+## Later chronological stages
+
+The remaining stage order is still:
+
+- Capital K begins
+- Partially written calligraphy
+- Completed electrical lettering
+- Electricity-to-particle transition
+- Final settled wordmark
+- Loop-return frame
+
+Their final frame numbers must be confirmed after the newly separated Frame 2 is created; do not silently renumber or omit a stage.
 
 ## Per-keyframe approval fields
 

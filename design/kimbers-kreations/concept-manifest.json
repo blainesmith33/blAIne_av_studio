@@ -1,8 +1,8 @@
 {
   "project": "Kimbers Kreations cloud calligraphy visual development",
   "updated": "2026-08-14",
-  "branch": "agent/kimbers-kreations-storyboard-frame-1-20260814",
-  "status": "storyboard-frame-01-approved",
+  "branch": "agent/kimbers-kreations-storyboard-frame-3-20260814",
+  "status": "storyboard-frame-03-approved-frame-02-asset-gap",
   "approval_rule": "Each named approved version is authoritative only within its stated approval scope.",
   "locked": {
     "text": "Kimbers Kreations",
@@ -125,13 +125,48 @@
           "authority_note": "Preserved for traceability and must not be substituted for the approved full-frame visual baseline."
         }
       ],
-      "next_gate": "frame-02-preliminary-cloud-arc",
+      "next_gate": "frame-02-cloud-movement-only",
       "approval_scope": "Visual baseline for the complete procedural particle generator, not a pixel-exact frame requirement.",
       "implementation_freedom": [
         "Codex may refine cloud geometry and fine detail",
         "Codex may improve depth, particles, lighting, and transitional motion",
         "The generated state must remain recognizably faithful to the approved visual intent, composition role, continuity, and Sony-TV safety constraints"
       ]
+    },
+    {
+      "id": "frame-02",
+      "name": "Cloud Movement Only",
+      "status": "defined-not-created",
+      "confirmed_on": "2026-08-14",
+      "confirmed_by": "Blaine",
+      "authoritative_path": null,
+      "characteristics": [
+        "cloud banks advance beyond Frame 1 toward the approved Lightning Version",
+        "no electrical arcs",
+        "no lettering",
+        "central one-line wordmark corridor remains open"
+      ],
+      "continuity_note": "Must bridge approved Frame 1 and approved Frame 3. No repository asset is currently authoritative for this frame.",
+      "next_gate": "create-and-approve-frame-02-asset"
+    },
+    {
+      "id": "frame-03",
+      "name": "Preliminary Cloud Arcs",
+      "status": "approved",
+      "approved_on": "2026-08-14",
+      "approved_by": "Blaine",
+      "authoritative_path": "storyboard/03-preliminary-cloud-arcs-approved.png",
+      "sha256": "6990adf3ac57ab522db85a488248df2c3c021eb960ccba172f2eba08a54fcc2d",
+      "dimensions": "1672x941",
+      "characteristics": [
+        "cloud transformation has advanced beyond the cloud-only movement stage",
+        "single preliminary royal-purple-to-royal-blue cloud-to-cloud arc",
+        "balanced purple illumination on left cloud volume and royal-blue illumination on upper-right cloud volume",
+        "no lettering and no capital K",
+        "open overscan-safe central wordmark corridor"
+      ],
+      "continuity_note": "Introduces atmospheric electrical activity after Frame 2 cloud movement and before electrical calligraphy begins.",
+      "next_gate": "reconcile-missing-frame-02-asset-before-continuing"
     }
   ]
 }
