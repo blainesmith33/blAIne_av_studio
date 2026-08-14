@@ -2,37 +2,42 @@
 
 Updated: 2026-08-13
 
-## Accepted
+## Approved: White Cloud Version
+
+Kimberly approved Option 02 as the visual direction named **White Cloud Version**.
+
+Authoritative image: [approved/white-cloud-version.png](approved/white-cloud-version.png)
+
+Locked characteristics:
 
 - Exact displayed words: **Kimbers Kreations**
 - Cursive font choice: **Allure**
-- The font will require a particle-compatible thickness rather than an arbitrary substitute.
-- Visual development will be completed before the full animation build.
-- Approved visual checkpoints will be preserved in Git.
+- Bright, fluffy white clouds
+- Swirling cloud treatment around the lettering
+- No lightning
+- Thinner black cursive treatment
+- The exact Allure font will be converted to a particle-compatible version that preserves this thinner appearance.
+- Visual checkpoints will remain preserved in Git.
 
-## Explored but not approved
+## Preserved exploratory alternatives
 
-- Bright, fluffy clouds
-- Swirling cloud motion around the wordmark
-- No-lightning cloud treatment
-- Thicker black lettering
-- Thinner black lettering
-- Royal-blue fill with royal-purple outline
-- Royal-purple fill with royal-blue outline
+- Option 01: thicker black lettering
+- Option 03: royal-blue fill with royal-purple outline
+- Option 04: royal-purple fill with royal-blue outline
 
-## Unresolved
+These alternatives remain available for comparison or future versions. They are not approved as the White Cloud Version.
+
+## Unresolved implementation details
 
 - Exact Allure font file and version
-- Final stroke thickness
-- Final lettering color treatment
-- Exact cloud shape, density, and movement
-- Whether lightning appears in the final animation
-- Whether clouds, electricity, or both supply the settling particles
+- Measured stroke expansion needed for reliable particles
+- Exact cloud particle density and movement
+- How the cloud swirl spells or reveals each letter
 - Writing order and speed
-- Final glow and outline treatment
+- Particle settling behavior
 - Complete timeline and final hold duration
-- Final approved concept frame
+- Final 1920×1080 rendering and luminance validation
 
 ## Next decision gate
 
-Kimberly selects what to keep and reject from the exploratory options. No concept is promoted to approved until that selection is explicit.
+Lock the exact Allure source file and define the White Cloud Version's keyframes and motion before animation implementation.
