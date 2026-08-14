@@ -1,6 +1,6 @@
 {
   "project": "Kimbers Kreations cloud calligraphy visual development",
-  "updated": "2026-08-13",
+  "updated": "2026-08-14",
   "branch": "agent/kimbers-kreations-visual-development",
   "status": "two-visual-directions-approved",
   "approval_rule": "Each named approved version is authoritative only within its stated approval scope.",
@@ -36,13 +36,13 @@
       "approved_on": "2026-08-13",
       "characteristics": [
         "thin light ice-blue cursive lettering",
-        "subtly charged letter strokes",
+        "supercharged thin letter strokes with tiny crawling electrical micro-arcs that stay subtle at normal viewing distance and become apparent on closer inspection",
         "royal-blue and royal-purple lightning arcs",
         "scattered longer arcs reaching into clouds",
         "restrained blue-purple cloud illumination",
         "cooler deeper atmosphere"
       ],
-      "implementation_note": "Preserve the thin Allure appearance; the thick-letter Lightning option is not approved."
+      "implementation_note": "Preserve the thin Allure appearance while making the lettering feel intensely energized through fine crawling micro-arcs; the thick-letter Lightning option is not approved."
     }
   ],
   "assets": [
@@ -60,7 +60,7 @@
       "status": "approved",
       "approved_as": "White Cloud Version",
       "description": "Bright swirling clouds with thinner black cursive lettering.",
-      "sha256": "93af84943b502bd3e84334bb006b9b928c5cca81cae8bcc8dedcb9f403d53444",
+      "sha256": "3bf6d3a4e3c902c8e01ff0c436ce0208b1dada1d8306281fce393bd0a0b47a25",
       "dimensions": "1672x941"
     },
     {
@@ -84,8 +84,8 @@
       "path": "concepts/05-lightning-thin-ice-blue.png",
       "status": "approved",
       "approved_as": "Lightning Version",
-      "description": "Thin ice-blue charged lettering with royal-blue and royal-purple arcs illuminating clouds.",
-      "sha256": "8d6083443a9b1ab48aaaa5d7088096130ed2d403ea5b872b05ad9c7e405c21a1",
+      "description": "Thin ice-blue supercharged lettering with tiny crawling electrical micro-arcs, plus royal-blue and royal-purple cloud-reaching arcs.",
+      "sha256": "8571c3a3f44ea040fb284d719a168a8fcb3169f201ad9d188446754e0c047c3a",
       "dimensions": "1672x941"
     },
     {

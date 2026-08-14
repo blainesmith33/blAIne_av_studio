@@ -20,7 +20,7 @@ Two visual directions are approved. Animation implementation has not started.
 - [Authoritative approved image](approved/lightning-version.png)
 - Source option: [Option 05](concepts/05-lightning-thin-ice-blue.png)
 - Thinner, light ice-blue cursive lettering
-- Subtly electrically charged letter strokes
+- Supercharged thin letter strokes with tiny crawling electrical micro-arcs that stay subtle at normal viewing distance and become apparent on closer inspection
 - Royal-blue and royal-purple lightning arcs
 - Scattered longer arcs reaching into the surrounding clouds
 - Restrained blue-purple illumination within the clouds

@@ -1,6 +1,6 @@
 # Kimbers Kreations visual decision record
 
-Updated: 2026-08-13
+Updated: 2026-08-14
 
 ## Approved: White Cloud Version
 
@@ -24,7 +24,7 @@ Locked characteristics:
 - Exact displayed words: **Kimbers Kreations**
 - Same thinner cursive treatment selected for the White Cloud Version
 - Very light, almost ice-blue lettering
-- Letter strokes appear slightly electrically charged
+- Letter strokes feel supercharged through tiny crawling electrical micro-arcs that stay subtle at normal viewing distance and become apparent on closer inspection
 - Royal-blue and royal-purple lightning arcs
 - Scattered longer branching arcs reach into the surrounding clouds
 - Those longer arcs lightly illuminate nearby cloud interiors
