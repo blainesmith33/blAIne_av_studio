@@ -1,9 +1,9 @@
 # Kimbers Kreations particle animation — next-chat handoff
 
-**Created:** 2026-08-14  
-**Repository:** `blainesmith33/blAIne_av_studio`  
-**Authoritative branch:** `agent/kimbers-kreations-visual-development`  
-**Working directory in repository:** `design/kimbers-kreations/`  
+**Created:** 2026-08-14
+**Repository:** `blainesmith33/blAIne_av_studio`
+**Authoritative branch:** `agent/kimbers-kreations-visual-development`
+**Working directory in repository:** `design/kimbers-kreations/`
 **Status:** Visual-development direction and continuity handoff complete. Animation implementation has not started. Governed integration of this branch into `main` is the current repository operation.
 
 ## Session-close record — 2026-08-14
@@ -67,7 +67,7 @@ Blaine explicitly identified the displayed thin-letter lightning image as **the 
 
 - `approved/lightning-version.png`
 - Identical source concept: `concepts/05-lightning-thin-ice-blue.png`
-- Recorded SHA-256: `8571c3a3f44ea040fb284d719a168a8fcb3169f201ad9d188446754e0c047c3a`
+- Recorded SHA-256: `8d6083443a9b1ab48aaaa5d7088096130ed2d403ea5b872b05ad9c7e405c21a1`
 - Reference dimensions: 1672 × 941
 
 Treat this as the visual target for the final energized/settled composition, not as a bitmap to upscale or merely animate.
@@ -93,7 +93,7 @@ The **White Cloud Version** remains an approved distinct treatment:
 
 - `approved/white-cloud-version.png`
 - Identical source concept: `concepts/02-bright-clouds-black-thin.png`
-- Recorded SHA-256: `3bf6d3a4e3c902c8e01ff0c436ce0208b1dada1d8306281fce393bd0a0b47a25`
+- Recorded SHA-256: `93af84943b502bd3e84334bb006b9b928c5cca81cae8bcc8dedcb9f403d53444`
 - Bright, fluffy white clouds
 - Swirling cloud motion
 - No lightning
