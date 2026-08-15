@@ -27,8 +27,8 @@ Locked characteristics:
 - Finished letter strokes remain smooth and clean, matching the original approved final-wordmark treatment; no persistent crawling arcs or surface charge remain on completed lettering
 - During writing only, a compact cluster of short branching electrical arcs exists at the live pen-contact point, travels with that point, and extinguishes immediately behind it
 - Royal-blue and royal-purple lightning arcs
-- Scattered longer branching arcs reach into the surrounding clouds
-- Those longer arcs lightly illuminate nearby cloud interiors
+- At irregular random intervals, sparse royal-blue and royal-purple arcs jump from existing completed letters to nearby surrounding clouds
+- Each struck cloud region briefly illuminates from within at the arc contact point, then fades back to its normal dim state
 - Cooler and slightly deeper atmosphere provides electrical contrast
 - The thick-letter Lightning Version remains preserved but is not approved.
 
@@ -87,6 +87,25 @@ Locked characteristics:
 - Frame 3's purple-to-blue cloud bridge and dimensional cloud field remain the continuity baseline.
 - The K and active contact point remain inside the conservative Sony-TV overscan-safe region.
 
+## Approved: Storyboard Frame 5 — Partial Phrase with Random Letter-to-Cloud Discharge
+
+Authoritative image: [storyboard/05-partial-phrase-random-letter-cloud-arcs-approved.png](storyboard/05-partial-phrase-random-letter-cloud-arcs-approved.png)
+
+Approved by Blaine on 2026-08-14.
+
+Locked characteristics:
+
+- Dimensions: 1672 × 941.
+- SHA-256: `ca5ccaf7d47312791fc2d1f717b62dfbaddaa89a4c078306df664961bcfcc4c4`.
+- The completed word **Kimbers** and the second capital **K** appear in the clean pale ice-blue authoritative calligraphic treatment.
+- Writing continues through a compact cluster of short branching arcs only at the live pen-contact point; those arcs travel with the tip and extinguish immediately behind it.
+- A separate environmental effect occurs at irregular random intervals: sparse royal-purple and royal-blue arcs jump from random points on existing completed letters to nearby surrounding clouds.
+- Environmental arcs do not trace along the lettering, do not remain continuously visible, and do not replace the moving pen-tip effect.
+- Each struck cloud region briefly illuminates from within at the exact arc contact point, then fades back to its normal dim state.
+- Frame 5 records one instantaneous random discharge configuration; production must vary timing, origin letters, destinations, branching, and color without becoming rhythmic or constant.
+- The clouds advance visibly beyond Frame 4: upper curls tighten inward and lower banks rise and wrap farther around the protected wordmark corridor.
+- Essential lettering and effects remain within the conservative Sony-TV overscan-safe region.
+
 ## Sequence clarification — 2026-08-14
 
 Blaine clarified the opening progression as:
@@ -124,4 +143,4 @@ These alternatives remain available for comparison or future versions.
 
 ## Next decision gate
 
-Proceed to Frame 5 — partially written calligraphy — while keeping the missing authoritative Frame 2 cloud-movement asset recorded as an unresolved preservation gap. Do not silently substitute another frame for Frame 2.
+Proceed to Frame 6 — complete the remaining calligraphy while advancing the clouds again. Frames 6–8 are the three remaining approved sequence slots: completed calligraphy, electricity-to-particle transition, and final settled wordmark. Frame 2 remains a recorded preservation gap.

@@ -1,6 +1,6 @@
 # Kimbers Kreations storyboard structure
 
-Status: Frames 1, 3, and 4 approved. Frame 2 is defined as cloud movement only, but its separate image asset remains uncreated and unapproved.
+Status: Frames 1, 3, 4, and 5 approved. Frame 2 is defined as cloud movement only, but its separate image asset remains uncreated and unapproved.
 
 ## Frame 1 — Opening Cloud Field
 
@@ -71,17 +71,33 @@ Status: Frames 1, 3, and 4 approved. Frame 2 is defined as cloud movement only, 
 - Continuity: follows Frame 3 atmospheric activation and establishes how the approved clean wordmark is written before the calligraphy advances
 - Overscan: essential K geometry and the live writing point remain inside the conservative 7–10% Sony-TV safe margin
 
-## Later chronological stages
+## Frame 5 — Partial Phrase with Random Letter-to-Cloud Discharge
 
-The remaining stage order is still:
+- Approved visual baseline: [storyboard/05-partial-phrase-random-letter-cloud-arcs-approved.png](storyboard/05-partial-phrase-random-letter-cloud-arcs-approved.png)
+- Status: **approved**
+- Approved by: Blaine
+- Approval date: 2026-08-14
+- Dimensions: 1672 × 941
+- SHA-256: `ca5ccaf7d47312791fc2d1f717b62dfbaddaa89a4c078306df664961bcfcc4c4`
+- Composition: the completed word **Kimbers** and the second capital **K** occupy the protected one-line corridor in the clean pale ice-blue calligraphic treatment
+- Cloud behavior: both upper spirals curl farther inward while the lower banks rise and wrap closer around the lettering, visibly advancing beyond Frame 4 without reaching the final formation
+- Writing behavior: the compact contact-arc cluster remains only at the current moving pen tip and extinguishes immediately behind it
+- Environmental discharge behavior: at irregular random intervals, a few royal-purple and royal-blue arcs jump from random points on existing completed letters to nearby surrounding clouds
+- Environmental decay behavior: each struck cloud area briefly glows from within at the contact point and then fades back to its dim baseline; arc timing, origin, destination, branching, and color are non-rhythmic
+- Static-frame clarification: this still is one sampled discharge instant and does not authorize permanent arcs or permanent cloud illumination
+- Lettering state between discharges: completed strokes remain smooth, clean, and free of persistent electrical tracing
+- Overscan: essential lettering, pen contact point, and discharge contacts remain inside the conservative 7–10% Sony-TV safe margin
+- Continuity: advances the written phrase, environmental interaction, and cloud transformation together
 
-- Partially written calligraphy
-- Completed electrical lettering
-- Electricity-to-particle transition
-- Final settled wordmark
-- Loop-return frame
+## Remaining chronological stages
 
-Their final frame numbers must be confirmed after the newly separated Frame 2 is created; do not silently renumber or omit a stage.
+Three storyboard images remain:
+
+- Frame 6 — completed calligraphy with continued cloud advancement
+- Frame 7 — electricity-to-particle transition
+- Frame 8 — final settled wordmark
+
+The animation may return from Frame 8 toward the opening state procedurally; a separate ninth loop-return image is not part of the currently approved eight-frame sequence.
 
 ## Per-keyframe approval fields
 

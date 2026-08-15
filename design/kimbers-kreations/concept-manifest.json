@@ -1,8 +1,8 @@
 {
   "project": "Kimbers Kreations cloud calligraphy visual development",
   "updated": "2026-08-14",
-  "branch": "agent/kimbers-kreations-storyboard-frame-4-20260814",
-  "status": "storyboard-frame-04-approved-frame-02-asset-gap",
+  "branch": "agent/kimbers-kreations-storyboard-frame-5-20260814",
+  "status": "storyboard-frame-05-approved-three-frames-remaining-frame-02-asset-gap",
   "approval_rule": "Each named approved version is authoritative only within its stated approval scope.",
   "locked": {
     "text": "Kimbers Kreations",
@@ -11,6 +11,18 @@
     "colors": {
       "royal_blue": "#4169E1",
       "royal_purple": "#7851A9"
+    },
+    "environmental_arc_behavior": {
+      "timing": "irregular random intervals; non-rhythmic",
+      "origin": "random points on existing completed lettering",
+      "destination": "nearby surrounding clouds",
+      "colors": [
+        "royal blue",
+        "royal purple"
+      ],
+      "cloud_response": "localized brief internal illumination at contact, followed by fade to dim baseline",
+      "persistence": "arcs and illumination are transient, never continuous",
+      "distinction": "separate from compact moving pen-tip contact arcs"
     }
   },
   "approved_versions": [
@@ -191,6 +203,36 @@
       "geometry_authority_note": "Production must use the authoritative font geometry; this AI-generated atmospheric frame is not exact technical letter geometry.",
       "unresolved_preservation_gap": "Frame 2 remains defined but lacks a separate authoritative approved image asset.",
       "next_gate": "frame-05-partially-written-calligraphy"
+    },
+    {
+      "id": "frame-05",
+      "name": "Partial Phrase with Random Letter-to-Cloud Discharge",
+      "status": "approved",
+      "approved_on": "2026-08-14",
+      "approved_by": "Blaine",
+      "authoritative_path": "storyboard/05-partial-phrase-random-letter-cloud-arcs-approved.png",
+      "sha256": "ca5ccaf7d47312791fc2d1f717b62dfbaddaa89a4c078306df664961bcfcc4c4",
+      "dimensions": "1672x941",
+      "characteristics": [
+        "completed Kimbers plus the second capital K in clean pale ice-blue calligraphy",
+        "compact writing arcs only at the moving pen-contact point",
+        "sparse environmental discharges originate from random points on existing completed letters and reach nearby clouds",
+        "environmental arcs use royal blue and royal purple",
+        "struck cloud folds briefly illuminate at the exact contact point and then fade dim",
+        "environmental timing, origins, destinations, branching, and color are irregular and non-rhythmic",
+        "cloud curls and lower banks advance visibly beyond Frame 4",
+        "essential content remains Sony-TV overscan safe"
+      ],
+      "animation_rule": "The still captures one random discharge instant. In motion, environmental arcs and their cloud illumination appear briefly and vanish; completed lettering remains clean between events.",
+      "contact_arc_rule": "The pen-tip arc cluster is separate and remains confined to the moving writing contact point.",
+      "geometry_authority_note": "Production must use authoritative font geometry; this AI-generated atmospheric frame is not exact technical letter geometry.",
+      "unresolved_preservation_gap": "Frame 2 remains defined but lacks a separate authoritative approved image asset.",
+      "next_gate": "frame-06-completed-calligraphy-with-cloud-advancement"
     }
+  ],
+  "remaining_sequence": [
+    "frame-06-completed-calligraphy-with-cloud-advancement",
+    "frame-07-electricity-to-particle-transition",
+    "frame-08-final-settled-wordmark"
   ]
 }
