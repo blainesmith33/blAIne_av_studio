@@ -46,6 +46,16 @@ Locked Frame 8 appearance:
 - Only a tight localized patch at the exact cloud-contact endpoint illuminates; do not illuminate an entire cloud bank.
 - The approved still captures active arcs. In animation their timing, origin, destination, shape, and color remain irregular.
 
+## Global visual treatment — applies to the entire animation
+
+This is an explicit owner clarification recorded after the final image approval and it supersedes the brighter/background and small-puff cloud appearance visible in earlier storyboard images:
+
+- The **entire animation**, beginning with Frame 1 and continuing through writing, transition, finished hold, fade/loop, website intro, and website idle loop, uses the dark, desaturated midnight-blue background established by approved Frame 8.
+- The **entire animation** uses the broad, soft, large-billow cloud treatment established by approved Frame 8.
+- Do not begin with a bright blue sky and do not allow earlier stages to use dense repeated small “broccoli/cauliflower” puffs.
+- Earlier approved storyboard images remain authoritative for chronological events, cloud-motion direction, lettering progress, arc behavior, and composition intent—but not for any brighter sky or denser small-puff cloud rendering that conflicts with Frame 8.
+- Cloud motion must therefore interpolate among broad volumetric masses while maintaining the darker atmosphere from start to finish.
+
 ## Sequence rules
 
 - Continue cloud movement through every chronological stage; each frame advances toward Frame 8 rather than drifting into a dark enclosed tunnel.
