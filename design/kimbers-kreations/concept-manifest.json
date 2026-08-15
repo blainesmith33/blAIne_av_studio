@@ -1,8 +1,8 @@
 {
   "project": "Kimbers Kreations cloud calligraphy visual development",
   "updated": "2026-08-14",
-  "branch": "agent/kimbers-kreations-storyboard-frame-3-20260814",
-  "status": "storyboard-frame-03-approved-frame-02-asset-gap",
+  "branch": "agent/kimbers-kreations-storyboard-frame-4-20260814",
+  "status": "storyboard-frame-04-approved-frame-02-asset-gap",
   "approval_rule": "Each named approved version is authoritative only within its stated approval scope.",
   "locked": {
     "text": "Kimbers Kreations",
@@ -36,13 +36,14 @@
       "approved_on": "2026-08-13",
       "characteristics": [
         "thin light ice-blue cursive lettering",
-        "supercharged thin letter strokes with tiny crawling electrical micro-arcs that stay subtle at normal viewing distance and become apparent on closer inspection",
+        "clean smooth thin letter strokes with no persistent crawling arcs or surface charge",
+        "short branching electrical arcs exist only at the live writing contact point and extinguish immediately behind it",
         "royal-blue and royal-purple lightning arcs",
         "scattered longer arcs reaching into clouds",
         "restrained blue-purple cloud illumination",
         "cooler deeper atmosphere"
       ],
-      "implementation_note": "Preserve the thin Allure appearance while making the lettering feel intensely energized through fine crawling micro-arcs; the thick-letter Lightning option is not approved."
+      "implementation_note": "Preserve the thin clean authoritative font appearance. During writing, localize short branching arcs only at the moving contact point; finished lettering remains clean."
     }
   ],
   "assets": [
@@ -166,7 +167,30 @@
         "open overscan-safe central wordmark corridor"
       ],
       "continuity_note": "Introduces atmospheric electrical activity after Frame 2 cloud movement and before electrical calligraphy begins.",
-      "next_gate": "reconcile-missing-frame-02-asset-before-continuing"
+      "next_gate": "frame-04-approved"
+    },
+    {
+      "id": "frame-04",
+      "name": "Capital K with Live Contact Arcs",
+      "status": "approved",
+      "approved_on": "2026-08-14",
+      "approved_by": "Blaine",
+      "authoritative_path": "storyboard/04-capital-k-live-contact-arcs-approved.png",
+      "sha256": "d96134d9c71c550956a2a7952a80ab400d33173597b33edd99f8ed8466660424",
+      "dimensions": "1672x941",
+      "characteristics": [
+        "clean pale ice-blue first capital K based on the original approved final-wordmark appearance",
+        "compact short branching arcs only at the live writing contact point",
+        "contact arcs travel with the tip and extinguish immediately behind it",
+        "finished lettering remains smooth and clean with no persistent micro-arcs or surface charge",
+        "approved Frame 3 cloud field and purple-to-blue bridge remain visible",
+        "essential lettering and contact point remain Sony-TV overscan safe"
+      ],
+      "continuity_note": "Introduces the writing action after Frame 3. The still captures one instantaneous tip location; arcs must never remain fixed on finished lettering.",
+      "cancelled_direction": "Persistent supercharged micro-arcs along completed lettering are cancelled.",
+      "geometry_authority_note": "Production must use the authoritative font geometry; this AI-generated atmospheric frame is not exact technical letter geometry.",
+      "unresolved_preservation_gap": "Frame 2 remains defined but lacks a separate authoritative approved image asset.",
+      "next_gate": "frame-05-partially-written-calligraphy"
     }
   ]
 }

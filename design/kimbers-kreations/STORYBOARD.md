@@ -1,6 +1,6 @@
 # Kimbers Kreations storyboard structure
 
-Status: Frames 1 and 3 approved. Frame 2 is defined as cloud movement only, but its separate image asset remains uncreated and unapproved.
+Status: Frames 1, 3, and 4 approved. Frame 2 is defined as cloud movement only, but its separate image asset remains uncreated and unapproved.
 
 ## Frame 1 — Opening Cloud Field
 
@@ -54,11 +54,27 @@ Status: Frames 1 and 3 approved. Frame 2 is defined as cloud movement only, but 
 - Continuity: introduces charged atmosphere after the cloud-only movement stage and before electrical calligraphy begins
 - Overscan: essential future wordmark space remains inside the conservative 7–10% Sony-TV safe margin
 
+## Frame 4 — Capital K with Live Contact Arcs
+
+- Approved visual baseline: [storyboard/04-capital-k-live-contact-arcs-approved.png](storyboard/04-capital-k-live-contact-arcs-approved.png)
+- Status: **approved**
+- Approved by: Blaine
+- Approval date: 2026-08-14
+- Dimensions: 1672 × 941
+- SHA-256: `d96134d9c71c550956a2a7952a80ab400d33173597b33edd99f8ed8466660424`
+- Composition: the clean pale ice-blue first capital K appears in the left side of the protected one-line wordmark corridor while the approved Frame 3 cloud field and purple-to-blue bridge remain visible
+- Lettering geometry: use the original approved final-wordmark font geometry and clean stroke treatment; AI-generated approximations are visual-development references only and are not authoritative technical geometry
+- Writing behavior: a compact group of short branching electrical arcs exists only at the live point where the moving writing tip touches the canvas
+- Decay behavior: the contact arcs travel with the tip and extinguish immediately after it passes, leaving smooth clean lettering with no crawling arcs, sparks, jagged outline, or persistent surface charge
+- Static-frame clarification: the arc cluster shown in this still captures one instantaneous tip position; it must not remain fixed in the middle or at any other location on finished lettering
+- Electrical color: localized contact arcs remain in the ice-blue/light-cyan family, with restrained royal-blue or faint royal-purple accents permitted
+- Continuity: follows Frame 3 atmospheric activation and establishes how the approved clean wordmark is written before the calligraphy advances
+- Overscan: essential K geometry and the live writing point remain inside the conservative 7–10% Sony-TV safe margin
+
 ## Later chronological stages
 
 The remaining stage order is still:
 
-- Capital K begins
 - Partially written calligraphy
 - Completed electrical lettering
 - Electricity-to-particle transition

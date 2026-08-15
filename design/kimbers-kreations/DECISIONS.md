@@ -24,7 +24,8 @@ Locked characteristics:
 - Exact displayed words: **Kimbers Kreations**
 - Same thinner cursive treatment selected for the White Cloud Version
 - Very light, almost ice-blue lettering
-- Letter strokes feel supercharged through tiny crawling electrical micro-arcs that stay subtle at normal viewing distance and become apparent on closer inspection
+- Finished letter strokes remain smooth and clean, matching the original approved final-wordmark treatment; no persistent crawling arcs or surface charge remain on completed lettering
+- During writing only, a compact cluster of short branching electrical arcs exists at the live pen-contact point, travels with that point, and extinguishes immediately behind it
 - Royal-blue and royal-purple lightning arcs
 - Scattered longer branching arcs reach into the surrounding clouds
 - Those longer arcs lightly illuminate nearby cloud interiors
@@ -68,6 +69,24 @@ Locked characteristics:
 - No lettering, wordmark fragments, or capital K appears yet.
 - The central wordmark corridor remains open and overscan safe.
 
+## Approved: Storyboard Frame 4 — Capital K with Live Contact Arcs
+
+Authoritative image: [storyboard/04-capital-k-live-contact-arcs-approved.png](storyboard/04-capital-k-live-contact-arcs-approved.png)
+
+Approved by Blaine on 2026-08-14.
+
+Locked characteristics:
+
+- Dimensions: 1672 × 941.
+- SHA-256: `d96134d9c71c550956a2a7952a80ab400d33173597b33edd99f8ed8466660424`.
+- The first capital K uses the clean original approved final-wordmark appearance; the actual implementation must use authoritative font geometry rather than an AI-invented substitute.
+- The earlier supercharged-lettering idea is cancelled: completed lettering has no crawling micro-arcs, sparks, jagged outline, or persistent surface charge.
+- A compact set of short branching arcs appears only where the moving writing tip contacts the canvas.
+- The contact arcs move with the tip and disappear immediately after it passes, leaving clean finished lettering behind.
+- The static image records one instantaneous contact-point position; it does not authorize arcs to remain fixed in the middle of a completed letter.
+- Frame 3's purple-to-blue cloud bridge and dimensional cloud field remain the continuity baseline.
+- The K and active contact point remain inside the conservative Sony-TV overscan-safe region.
+
 ## Sequence clarification — 2026-08-14
 
 Blaine clarified the opening progression as:
@@ -105,4 +124,4 @@ These alternatives remain available for comparison or future versions.
 
 ## Next decision gate
 
-Create and approve the missing arc-free Frame 2 cloud-movement image, then confirm the numbering of the later writing, particle, settled-wordmark, and loop-return stages before continuing.
+Proceed to Frame 5 — partially written calligraphy — while keeping the missing authoritative Frame 2 cloud-movement asset recorded as an unresolved preservation gap. Do not silently substitute another frame for Frame 2.
