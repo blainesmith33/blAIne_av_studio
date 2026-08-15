@@ -1,6 +1,6 @@
 # Kimbers Kreations storyboard structure
 
-Status: Frames 1, 3, 4, and 5 approved. Frame 2 is defined as cloud movement only, but its separate image asset remains uncreated and unapproved.
+Status: Frames 1, 3, 4, 5, and 6 approved. Frame 2 is defined as cloud movement only, but its separate image asset remains uncreated and unapproved.
 
 ## Frame 1 — Opening Cloud Field
 
@@ -89,11 +89,27 @@ Status: Frames 1, 3, 4, and 5 approved. Frame 2 is defined as cloud movement onl
 - Overscan: essential lettering, pen contact point, and discharge contacts remain inside the conservative 7–10% Sony-TV safe margin
 - Continuity: advances the written phrase, environmental interaction, and cloud transformation together
 
+## Frame 6 — Completed Calligraphy with Localized Letter-to-Cloud Arcs
+
+- Approved visual baseline: [storyboard/06-completed-calligraphy-localized-letter-cloud-arcs-approved.png](storyboard/06-completed-calligraphy-localized-letter-cloud-arcs-approved.png)
+- Status: **approved**
+- Approved by: Blaine
+- Approval date: 2026-08-14
+- Dimensions: 1672 × 941
+- SHA-256: `36ee96eeb901678845ecd426b28d2d1d7f5c0afca3f7f0079557d53a43e561bc`
+- Composition: the entire **Kimbers Kreations** phrase is complete in clean pale ice-blue calligraphy within the protected one-line corridor
+- Cloud behavior: both cloud spirals and lower banks advance beyond Frame 5 toward the final formation while remaining visibly unsettled enough for Frames 7 and 8
+- Writing behavior: the final live writing contact point is distinct from environmental discharges and leaves clean finished lettering behind
+- Environmental discharge behavior: every royal-blue or royal-purple arc visibly connects an existing completed letter stroke directly to a nearby cloud
+- Illumination rule: only a tight localized patch immediately around the exact cloud-contact endpoint illuminates; the rest of the cloud remains dim
+- Static-frame clarification: this still captures one irregular discharge instant and does not authorize permanent arcs, background lightning, floating arcs, or broad cloud illumination
+- Continuity: completes the calligraphy and establishes the exact electrical interaction rule before Frame 7 converts electricity and/or cloud material into particles
+- Overscan: essential lettering, contact points, and localized illumination remain inside the conservative Sony-TV safe margin
+
 ## Remaining chronological stages
 
-Three storyboard images remain:
+Two storyboard images remain:
 
-- Frame 6 — completed calligraphy with continued cloud advancement
 - Frame 7 — electricity-to-particle transition
 - Frame 8 — final settled wordmark
 

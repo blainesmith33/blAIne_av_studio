@@ -1,8 +1,8 @@
 {
   "project": "Kimbers Kreations cloud calligraphy visual development",
   "updated": "2026-08-14",
-  "branch": "agent/kimbers-kreations-storyboard-frame-5-20260814",
-  "status": "storyboard-frame-05-approved-three-frames-remaining-frame-02-asset-gap",
+  "branch": "agent/kimbers-kreations-storyboard-frame-6-20260814",
+  "status": "storyboard-frame-06-approved-two-frames-remaining-frame-02-asset-gap",
   "approval_rule": "Each named approved version is authoritative only within its stated approval scope.",
   "locked": {
     "text": "Kimbers Kreations",
@@ -228,10 +228,34 @@
       "geometry_authority_note": "Production must use authoritative font geometry; this AI-generated atmospheric frame is not exact technical letter geometry.",
       "unresolved_preservation_gap": "Frame 2 remains defined but lacks a separate authoritative approved image asset.",
       "next_gate": "frame-06-completed-calligraphy-with-cloud-advancement"
+    },
+    {
+      "id": "frame-06",
+      "name": "Completed Calligraphy with Localized Letter-to-Cloud Arcs",
+      "status": "approved",
+      "approved_on": "2026-08-14",
+      "approved_by": "Blaine",
+      "authoritative_path": "storyboard/06-completed-calligraphy-localized-letter-cloud-arcs-approved.png",
+      "sha256": "36ee96eeb901678845ecd426b28d2d1d7f5c0afca3f7f0079557d53a43e561bc",
+      "dimensions": "1672x941",
+      "characteristics": [
+        "complete Kimbers Kreations phrase in clean pale ice-blue calligraphy",
+        "cloud formation advances beyond Frame 5 but remains short of the final settled state",
+        "every environmental discharge visibly connects a completed letter stroke directly to a nearby cloud",
+        "environmental arcs use royal blue or royal purple",
+        "illumination remains a tight localized patch at the exact cloud-contact endpoint",
+        "surrounding cloud volumes remain dim",
+        "final writing contact point remains distinct from random environmental discharges",
+        "completed lettering remains free of permanent electrical tracing"
+      ],
+      "animation_rule": "Environmental arcs appear irregularly, remain continuously traceable from completed lettering to one cloud endpoint, briefly illuminate only the immediate contact patch, and vanish.",
+      "contact_arc_rule": "The live writing contact effect remains separate from environmental letter-to-cloud discharges.",
+      "geometry_authority_note": "Production must use authoritative Allure font geometry; this AI-generated atmospheric frame is not exact technical letter geometry.",
+      "unresolved_preservation_gap": "Frame 2 remains defined but lacks a separate authoritative approved image asset.",
+      "next_gate": "frame-07-electricity-to-particle-transition"
     }
   ],
   "remaining_sequence": [
-    "frame-06-completed-calligraphy-with-cloud-advancement",
     "frame-07-electricity-to-particle-transition",
     "frame-08-final-settled-wordmark"
   ]

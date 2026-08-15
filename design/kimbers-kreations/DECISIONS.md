@@ -106,6 +106,25 @@ Locked characteristics:
 - The clouds advance visibly beyond Frame 4: upper curls tighten inward and lower banks rise and wrap farther around the protected wordmark corridor.
 - Essential lettering and effects remain within the conservative Sony-TV overscan-safe region.
 
+## Approved: Storyboard Frame 6 — Completed Calligraphy with Localized Letter-to-Cloud Arcs
+
+Authoritative image: [storyboard/06-completed-calligraphy-localized-letter-cloud-arcs-approved.png](storyboard/06-completed-calligraphy-localized-letter-cloud-arcs-approved.png)
+
+Approved by Blaine on 2026-08-14.
+
+Locked characteristics:
+
+- Dimensions: 1672 × 941.
+- SHA-256: `36ee96eeb901678845ecd426b28d2d1d7f5c0afca3f7f0079557d53a43e561bc`.
+- The entire phrase **Kimbers Kreations** is complete in clean pale ice-blue calligraphy.
+- Clouds advance beyond Frame 5 into a nearly final, but not fully settled, formation.
+- Every environmental discharge has one endpoint visibly attached to a completed letter stroke and the other endpoint touching a nearby cloud.
+- Environmental arcs use royal blue or royal purple only.
+- Cloud illumination is confined to a tight localized patch at the exact arc-to-cloud contact point; the surrounding cloud remains dim.
+- The final writing contact point remains distinct from the separate random letter-to-cloud discharges.
+- Completed lettering remains clean, with no permanent electrical tracing.
+- This still records one instantaneous random configuration; production timing, origins, destinations, branching, and color remain irregular and non-rhythmic.
+
 ## Sequence clarification — 2026-08-14
 
 Blaine clarified the opening progression as:
@@ -143,4 +162,4 @@ These alternatives remain available for comparison or future versions.
 
 ## Next decision gate
 
-Proceed to Frame 6 — complete the remaining calligraphy while advancing the clouds again. Frames 6–8 are the three remaining approved sequence slots: completed calligraphy, electricity-to-particle transition, and final settled wordmark. Frame 2 remains a recorded preservation gap.
+Proceed to Frame 7 — electricity-to-particle transition. Frame 8 remains the final settled wordmark. Frame 2 remains a recorded preservation gap.

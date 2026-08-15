@@ -1,4 +1,15 @@
 # Kimbers Kreations particle animation — next-chat handoff
+## Latest authoritative checkpoint — Frame 6 approved
+
+- Approved asset: `storyboard/06-completed-calligraphy-localized-letter-cloud-arcs-approved.png`
+- Approval date: 2026-08-14
+- SHA-256: `36ee96eeb901678845ecd426b28d2d1d7f5c0afca3f7f0079557d53a43e561bc`
+- Frames 1, 3, 4, 5, and 6 are approved. Frame 2 remains a documented asset gap.
+- Exactly two storyboard slots remain: Frame 7 (electricity-to-particle transition) and Frame 8 (final settled wordmark).
+- Next gate: create only a Frame 7 candidate for Blaine's review.
+- Locked Frame 6 electrical rule: every environmental arc visibly connects completed lettering directly to a nearby cloud; arcs are royal blue or royal purple; only a tight patch at the exact cloud endpoint illuminates, while the surrounding cloud remains dim.
+- Do not revert to the obsolete frame numbering or the older persistent-micro-arc description later in this file; this checkpoint and the current DECISIONS, STORYBOARD, and manifest records supersede those older planning passages.
+
 
 **Created:** 2026-08-14
 **Repository:** `blainesmith33/blAIne_av_studio`
