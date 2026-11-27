@@ -49,3 +49,11 @@ target is implemented by this documentation phase. No third-party dependency or 
 - [Luminance-corrected preferred wordmark export](docs/wordmark-preferred-export.md) — the
   deterministic 7.5-second preferred master candidate with continuous formation, a three-second
   settled hold, and a validated fade to black.
+
+---
+
+## Development context and contribution
+
+The source conversations show Blaine exploring how original hand-drawn artwork could become particle-based imagery, whether forms and lettering could be viewed from different perspectives, and whether such tools could be useful to artists. These are exploratory product questions, not proof of a finalized commercial product. The relevant source records include `3D Modeling with Particles_6a7f7a4c-c9d8-83e8-8b4b-88e12c22b076.raw.json`, `Particle Generator Product Feasibility_6a7f77a0-f844-83e8-9bc4-28e377ab6d08.raw.json`, and `blAIne Development Architecture_6a76969d-f38c-83e8-bab4-c9bcfe4a73d3.raw.json` in `chat_archives/blAIne_av_studio_raw_chats/`.
+
+Blaine supplied the creative objectives, reviewed generated results, corrected quality problems, and directed subsequent revisions. AI tools contributed feasibility analysis, technical proposals, code, documentation, and iteration assistance. The current repository deliberately labels the studio architecture as a candidate and separates recovered intent from proposed structure. Its particle-core and artwork-export work are bounded implementation slices; they do not establish a finished renderer, editor, audio/timeline system, or complete studio product. No tests were run for this README review.
