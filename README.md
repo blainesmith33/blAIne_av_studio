@@ -40,4 +40,4 @@ target is implemented by this documentation phase. No third-party dependency or 
 ## Governed implementation slices
 
 - [Particle-core foundation](docs/particle-core.md) — a CPU-only deterministic particle simulation
-  boundary, currently proposed on its governed implementation branch for owner review.
+  boundary, present in the current main branch as source and CTest coverage; substantive owner acceptance is not inferred from branch presence.
