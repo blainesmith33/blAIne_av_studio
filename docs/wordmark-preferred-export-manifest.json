@@ -1,0 +1,67 @@
+{
+  "schema": "blAIne-wordmark-preferred-export-manifest-v1",
+  "preferred_export": "06-edge-cleaned-luminance-corrected-preferred-wordmark.mp4",
+  "local_output_root": "exports/wordmark-preferred/2026-08-13",
+  "source_asset": {
+    "path": "apps/wordmark-demo/assets/blaine-wordmark-source.png",
+    "sha256": "d7938109c90f7c8f5fb74b9b5f6637068f03c39e3889b1ad76c3293211f49048",
+    "changed": false
+  },
+  "render": {
+    "mode": "adaptive",
+    "particle_count": 247142,
+    "resolution": "1920x1080",
+    "fps": 60,
+    "frame_count": 450,
+    "duration_seconds": 7.5,
+    "formation_and_convergence_frames": [0, 239],
+    "stable_hold_frames": [240, 419],
+    "fade_frames": [420, 449]
+  },
+  "encoding": {
+    "container": "mp4",
+    "codec": "h264/libx264",
+    "pixel_format": "yuv420p",
+    "preset": "slow",
+    "crf": 10,
+    "threads": 1,
+    "audio": false
+  },
+  "validation": {
+    "raw_repeat_sha256": "abf59ad806125913f6f3d8b0fb7f8cad0b6517ec45ab77df7854e7f970036e13",
+    "byte_identical_repeat_encode": true,
+    "identical_source_hold_frames": true,
+    "final_raw_frame_black": true,
+    "ffprobe": "PASS",
+    "full_decode": "PASS",
+    "luminance": {
+      "status": "PASS",
+      "maximum_positive_delta": {"value": 0.9018, "frame": 34},
+      "maximum_negative_delta": {"value": -1.3865, "frame": 446},
+      "outside_fade_maximum_absolute_delta": {"value": 0.9018, "frame": 34, "limit": 1.0},
+      "fade_maximum_absolute_delta": {"value": 1.3865, "frame": 446, "limit": 1.5},
+      "fade_monotonically_non_increasing": true,
+      "final_yavg": 16.0
+    }
+  },
+  "artifact": {
+    "sha256": "0f1ea58e067a2256d71b6166205a3b2928b270317b4ff1e2c94997cd703920dd",
+    "bytes": 101752424
+  },
+  "evidence": {
+    "contact_sheet": "docs/evidence/wordmark-luminance-continuity-contact-sheet.png",
+    "sha256": "839d793405f130e35cbdc7733b8dceb93f4af68036a1ad7c2e339bf422c44e29",
+    "reviewed_windows": [
+      [110, 120],
+      [160, 172],
+      [198, 210],
+      [240, 240],
+      [330, 330],
+      [419, 420],
+      [435, 435],
+      [449, 449]
+    ]
+  },
+  "historical_exports_unchanged": true,
+  "owner_visual_acceptance": "pending"
+}
