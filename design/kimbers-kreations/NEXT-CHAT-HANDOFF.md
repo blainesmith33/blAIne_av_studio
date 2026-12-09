@@ -1,4 +1,15 @@
 # Kimbers Kreations particle animation — next-chat handoff
+## Latest authoritative checkpoint — Frame 6 approved
+
+- Approved asset: `storyboard/06-completed-calligraphy-localized-letter-cloud-arcs-approved.png`
+- Approval date: 2026-08-14
+- SHA-256: `36ee96eeb901678845ecd426b28d2d1d7f5c0afca3f7f0079557d53a43e561bc`
+- Frames 1, 3, 4, 5, and 6 are approved. Frame 2 remains a documented asset gap.
+- Exactly two storyboard slots remain: Frame 7 (electricity-to-particle transition) and Frame 8 (final settled wordmark).
+- Next gate: create only a Frame 7 candidate for Blaine's review.
+- Locked Frame 6 electrical rule: every environmental arc visibly connects completed lettering directly to a nearby cloud; arcs are royal blue or royal purple; only a tight patch at the exact cloud endpoint illuminates, while the surrounding cloud remains dim.
+- Do not revert to the obsolete frame numbering or the older persistent-micro-arc description later in this file; this checkpoint and the current DECISIONS, STORYBOARD, and manifest records supersede those older planning passages.
+
 
 **Created:** 2026-08-14
 **Repository:** `blainesmith33/blAIne_av_studio`
@@ -67,7 +78,7 @@ Blaine explicitly identified the displayed thin-letter lightning image as **the 
 
 - `approved/lightning-version.png`
 - Identical source concept: `concepts/05-lightning-thin-ice-blue.png`
-- Recorded SHA-256: `8d6083443a9b1ab48aaaa5d7088096130ed2d403ea5b872b05ad9c7e405c21a1`
+- Recorded SHA-256: `8571c3a3f44ea040fb284d719a168a8fcb3169f201ad9d188446754e0c047c3a`
 - Reference dimensions: 1672 × 941
 
 Treat this as the visual target for the final energized/settled composition, not as a bitmap to upscale or merely animate.
@@ -78,7 +89,7 @@ Locked appearance:
 - Thin cursive silhouette
 - Final implementation uses the exact **Allure** font file/version
 - Very light, almost ice-blue lettering
-- Letter strokes look slightly electrically charged
+- Letter strokes feel supercharged through tiny crawling electrical micro-arcs that stay subtle at normal viewing distance and become apparent on closer inspection
 - Royal-blue and royal-purple arcs
 - A restrained number of longer branching arcs reach into the clouds
 - Those arcs softly illuminate nearby cloud interiors
@@ -93,7 +104,7 @@ The **White Cloud Version** remains an approved distinct treatment:
 
 - `approved/white-cloud-version.png`
 - Identical source concept: `concepts/02-bright-clouds-black-thin.png`
-- Recorded SHA-256: `93af84943b502bd3e84334bb006b9b928c5cca81cae8bcc8dedcb9f403d53444`
+- Recorded SHA-256: `3bf6d3a4e3c902c8e01ff0c436ce0208b1dada1d8306281fce393bd0a0b47a25`
 - Bright, fluffy white clouds
 - Swirling cloud motion
 - No lightning
@@ -146,7 +157,7 @@ Create these chronologically. Each stage should show a meaningful animation stat
 ### Frame 5 — completed electrical lettering
 
 - The entire thin Allure wordmark is written.
-- Lettering is charged ice blue.
+- Lettering is supercharged ice blue, with tiny crawling micro-arcs running along and between the thin strokes.
 - Blue/purple branching arcs and softly illuminated clouds approach the authoritative approved target.
 
 ### Frame 6 — electricity-to-particle transition
