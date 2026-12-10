@@ -1,43 +1,33 @@
 # blAIne AV Studio
 
-> Candidate project definition for owner review. This documentation is not yet an accepted
-> architecture or authorization to implement features.
+blAIne AV Studio is a governed multimedia creation and production environment intended to unify visual rendering, animation and audio through structured project data and a shared timeline. The long-term direction includes deterministic creative tools, editor workflows and bounded AI assistance.
 
-blAIne AV Studio is a governed multimedia creation and production environment intended to bring
-visual rendering, animation, and audio together under a shared project and timeline model. Its
-creative tools are intended to operate on structured project data and bounded engine parameters so
-that editor workflows, deterministic runtime behavior, and AI assistance can share the same source
-material.
+## Current implementation
 
-The repository currently contains an accepted continuity baseline: a minimal C++20/CMake static
-library and studio executable. That scaffold preserves earlier work, but does not establish approval
-of its product architecture, implementation choices, names, or behavior.
+- C++20/CMake engine and studio scaffold.
+- CPU particle simulation core and tests.
+- Wordmark demonstration renderer, source artwork and scene tests.
+- Deterministic historical and preferred MP4 export tooling, manifests and luminance auditing.
+- Kimbers Kreations concept artwork, approved storyboard material, implementation handoffs and a preserved particle-wordmark MP4.
 
-## Candidate documentation
+These are implemented foundations and creative proofs, not a complete multimedia editor.
 
-- [Project definition](docs/project-definition.md) — product identity, users, boundaries, context,
-  and provenance classifications.
-- [Architecture](docs/architecture.md) — candidate subsystem responsibilities and boundaries.
-- [Audio-visual timeline model](docs/audio-visual-timeline-model.md) — shared timing concepts and
-  unresolved synchronization decisions.
-- [Roadmap](docs/roadmap.md) — gated definition and implementation sequence.
-- [Governance and continuity](docs/governance-and-continuity.md) — artifact authority, GACP role,
-  and acceptance gates.
+## Documentation
 
-## Status and scope
+- [Project definition](docs/project-definition.md)
+- [Architecture](docs/architecture.md)
+- [Audio-visual timeline model](docs/audio-visual-timeline-model.md)
+- [Roadmap](docs/roadmap.md)
+- [Governance and continuity](docs/governance-and-continuity.md)
+- [Particle core](docs/particle-core.md)
+- [Historical wordmark exports](docs/wordmark-history-export.md)
+- [Preferred wordmark export](docs/wordmark-preferred-export.md)
+- [Kimbers Kreations design](design/kimbers-kreations/README.md)
+- [Recovered Kimbers Kreations video](artifacts/kimbers-kreations/Kimbers-Kreations-particle-wordmark.mp4)
+- [Project status and artifact reconciliation](PROJECT_STATUS.md)
 
-These documents recover and organize owner-approved direction as a reviewable candidate. They use
-four provenance classes:
+## Status and governance
 
-- `recovered-approved-intent`: supported by the owner-authorized recovery handoff;
-- `continuity-baseline`: present in the accepted scaffold without substantive endorsement;
-- `proposed-structure`: organization introduced for owner review;
-- `open-decision`: deliberately unresolved and requiring later approval.
+Candidate product architecture remains subject to owner approval. Repository presence does not imply substantive acceptance. Full audio, timeline engine, editor, AI integration and device deployment remain unimplemented or unverified. LICENSE is empty.
 
-No renderer, audio backend, timeline engine, editor, AI integration, export pipeline, or deployment
-target is implemented by this documentation phase. No third-party dependency or license is selected.
-
-## Governed implementation slices
-
-- [Particle-core foundation](docs/particle-core.md) — a CPU-only deterministic particle simulation
-  boundary, present in the current main branch as source and CTest coverage; substantive owner acceptance is not inferred from branch presence.
+Historical generated blAIne MP4s 01–06 were intentionally kept outside Git under their original GACP authorization; their export tooling and evidence are tracked. The authorized hierarchical particle-split revision 07 remains outstanding. See PROJECT_STATUS.md for recovery limitations and next work.
